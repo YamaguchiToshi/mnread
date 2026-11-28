@@ -154,22 +154,8 @@ interface Candidate {
   readonly order: number;
 }
 
-/**
- * 札の位置を決める。
- *
- * 候補は「区間のどちらの端から内側へ伸ばすか」×「線の上か下か」×「線からの
- * 距離（0〜札2枚分の高さ）」。描画域に収まらない候補は捨てる。残りから
- * 「重なりの重さ × 札の高さ ＋ 線からの距離」が最小のものを選ぶ。点や折れ線
- * （重さ3〜4）を避けるためなら範囲いっぱいまで離す。CPS の線は描画域の上下
- * いっぱいに引かれているので、上下に動かしても避けられない。避けられないとき
- * は、線のそばでまたぐ。同点なら上、内側へ伸ばす既定の向きの順。
- */
-export function placeMrsLabel(
-  input: MrsLabelInput,
-  size: LabelSize | null,
-): MrsLabelPlacement {
-  if (size === null || !(size.width > 0)) return fallbackMrsLabelPlacement(input);
-
+/** 候補の中で最も点の良いもの。収まる候補がなければ null */
+function bestMrsCandidate(input: MrsLabelInput, size: LabelSize): Candidate | null {
   const height = size.ascent + size.descent;
   const maxDrift = Math.ceil(height * MAX_DRIFT_IN_HEIGHTS);
   const anchors: readonly ("start" | "end")[] =
@@ -207,6 +193,117 @@ export function placeMrsLabel(
       }
     });
   });
+  return best;
+}
 
-  return best === null ? fallbackMrsLabelPlacement(input) : (best as Candidate).placement;
+/**
+ * 札の位置を決める。
+ *
+ * 候補は「区間のどちらの端から内側へ伸ばすか」×「線の上か下か」×「線からの
+ * 距離（0〜札2枚分の高さ）」。描画域に収まらない候補は捨てる。残りから
+ * 「重なりの重さ × 札の高さ ＋ 線からの距離」が最小のものを選ぶ。点や折れ線
+ * （重さ3〜4）を避けるためなら範囲いっぱいまで離す。CPS の線は描画域の上下
+ * いっぱいに引かれているので、上下に動かしても避けられない。避けられないとき
+ * は、線のそばでまたぐ。同点なら上、内側へ伸ばす既定の向きの順。
+ */
+export function placeMrsLabel(
+  input: MrsLabelInput,
+  size: LabelSize | null,
+): MrsLabelPlacement {
+  if (size === null || !(size.width > 0)) return fallbackMrsLabelPlacement(input);
+  return bestMrsCandidate(input, size)?.placement ?? fallbackMrsLabelPlacement(input);
+}
+
+/* ============================================================
+   CPS の札と組にして置く
+   ============================================================ */
+
+/**
+ * CPS の札は、ふだんは線の下端（横軸のすぐ上）に置く。そこが点・折れ線で
+ * 塞がるか、MRS の札とぶつかるときだけ、線の上端へ移す。
+ *
+ * CPS は横軸（文字サイズ）の値なので、札が横軸の側にあるほうが、どの目盛を
+ * 指しているかを読み取りやすい。MRS の札はプラトーの高さ、つまり図の上の方に
+ * 出るので、上下に分けておけば札どうしもぶつかりにくい。速度の目盛は 1 cpm
+ * まであるので、CPS の線の下端の近くに点が来るのは、プラトーが数 cpm しか
+ * ないときに限られる。
+ *
+ * #6 の実装時は上端を既定にし、SD を添えて長くなった MRS の札が CPS の札と
+ * 重なるとき（狭いプラトーが図の上端に近い、原典の測定例の形）だけ下端へ
+ * 逃がしていた。10 の曲線で比べると、下端を既定にしても重なりは増えなかった。
+ *
+ * 札の横位置と書き出す向き（線のどちら側か）は変えない。
+ */
+export interface CurveLabelsInput extends Omit<MrsLabelInput, "cpsLabel"> {
+  /** CPS の札の基準点の x と向き（線の内側へ伸ばす） */
+  readonly cpsLabelX: number;
+  readonly cpsLabelAnchor: "start" | "end";
+}
+
+export interface CurveLabelsPlacement {
+  readonly mrs: MrsLabelPlacement;
+  /** CPS の札の基線の y */
+  readonly cpsY: number;
+  readonly cpsAtBottom: boolean;
+}
+
+/** CPS の札の基線：上端から */
+const CPS_TOP_BASELINE = 12;
+/** CPS の札：下端（横軸）との間に空ける距離 */
+const CPS_BOTTOM_GAP = 6;
+/** 寸法が無いとき（初回の描画・jsdom）に見込む札の下がり */
+const CPS_FALLBACK_DESCENT = 3;
+/** CPS の札を上端へ移すことの重さ。横軸の値なので、同点なら横軸の側（下端） */
+const COST_CPS_AT_TOP = 1;
+
+/** CPS の札を下端に置くときの基線。寸法が無ければ見込みの下がりで置く */
+export function cpsBottomBaseline(plotY2: number, size: LabelSize | null): number {
+  const descent = size !== null && size.width > 0 ? size.descent : CPS_FALLBACK_DESCENT;
+  return plotY2 - CPS_BOTTOM_GAP - descent;
+}
+
+function cpsLabelBox(input: CurveLabelsInput, size: LabelSize, baseline: number): Box {
+  const x1 = input.cpsLabelAnchor === "end" ? input.cpsLabelX - size.width : input.cpsLabelX;
+  return { x1, y1: baseline - size.ascent, x2: x1 + size.width, y2: baseline + size.descent };
+}
+
+/** CPS の札が点・折れ線にかかる重さ（CPS の線とは隣り合うのが当然なので数えない） */
+function cpsLabelCost(label: Box, input: CurveLabelsInput): number {
+  return collisionCost(label, { ...input, cpsX: null, cpsLabel: null });
+}
+
+export function placeCurveLabels(
+  input: CurveLabelsInput,
+  sizes: { readonly mrs: LabelSize | null; readonly cps: LabelSize | null },
+): CurveLabelsPlacement {
+  const topBaseline = input.plot.y1 + CPS_TOP_BASELINE;
+  const bottomBaseline = cpsBottomBaseline(input.plot.y2, sizes.cps);
+  const cpsAtBottomBy = (cpsLabel: Box | null): CurveLabelsPlacement => ({
+    mrs: placeMrsLabel({ ...input, cpsLabel }, sizes.mrs),
+    cpsY: bottomBaseline,
+    cpsAtBottom: true,
+  });
+
+  const mrsSize = sizes.mrs;
+  const cpsSize = sizes.cps;
+  if (input.cpsX === null || cpsSize === null || !(cpsSize.width > 0)) return cpsAtBottomBy(null);
+  if (mrsSize === null || !(mrsSize.width > 0)) {
+    return cpsAtBottomBy(cpsLabelBox(input, cpsSize, bottomBaseline));
+  }
+
+  const cpsHeight = cpsSize.ascent + cpsSize.descent;
+  const options = [
+    { baseline: bottomBaseline, atBottom: true },
+    { baseline: topBaseline, atBottom: false },
+  ].map(({ baseline, atBottom }) => {
+    const box = cpsLabelBox(input, cpsSize, baseline);
+    const mrs = bestMrsCandidate({ ...input, cpsLabel: box }, mrsSize);
+    const score =
+      (cpsLabelCost(box, input) + (atBottom ? 0 : COST_CPS_AT_TOP)) * cpsHeight +
+      (mrs?.score ?? Number.POSITIVE_INFINITY);
+    return { baseline, atBottom, mrs, score };
+  });
+  const best = options.reduce((a, b) => (b.score < a.score ? b : a));
+  if (best.mrs === null) return cpsAtBottomBy(cpsLabelBox(input, cpsSize, bottomBaseline));
+  return { mrs: best.mrs.placement, cpsY: best.baseline, cpsAtBottom: best.atBottom };
 }

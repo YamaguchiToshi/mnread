@@ -218,6 +218,20 @@ describe("CPS 境界の移動", () => {
     expect(screen.getAllByRole("slider")).toHaveLength(1);
   });
 
+  it("MRS の札は算術平均に SD を添え、点が3つを切ると SD を外す（#6）", async () => {
+    const user = await openJudgement();
+    const label = () => screen.getByTestId("mrs-label").textContent;
+
+    // 原典の測定例のプラトー（1.3・1.2・1.1 logMAR）。算術平均 412.04、標本SD 22.07
+    expect(plateauRows()).toEqual(["0", "1", "2"]);
+    expect(label()).toBe("MRS 412 ± 22 cpm");
+
+    // 1.1 logMAR を外すと2点。平均は (404.49 + 436.89) / 2 = 420.69、SD は出さない
+    await user.click(point(2));
+    expect(plateauRows()).toEqual(["0", "1"]);
+    expect(label()).toBe("MRS 421 cpm");
+  });
+
   it("MRS の線はプラトーの範囲にだけ引く（全域に延ばさない）", async () => {
     await openJudgement();
     const line = screen.getByTestId("mrs-line").querySelector("line")!;

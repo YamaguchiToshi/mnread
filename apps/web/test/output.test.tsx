@@ -17,6 +17,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { App } from "../src/App.js";
+import { formatCpm } from "../src/format.js";
 import { CPS_METHOD_LABEL } from "../src/labels.js";
 import { buildEmrText } from "../src/output/emrText.js";
 import { sampleRequested } from "../src/sample/sampleSession.js";
@@ -93,7 +94,7 @@ describe("電子カルテ用テキスト", () => {
   });
 
   it("仕様版とアルゴリズム版を必ず添える（SPEC §10）", () => {
-    expect(text).toContain("仕様 0.6.4 / アルゴリズム 0.5.0");
+    expect(text).toContain("仕様 0.6.5 / アルゴリズム 0.5.0");
   });
 
   it("上書きした判定は理由つきで残る（SPEC §8.4）", () => {
@@ -175,7 +176,7 @@ describe("生データ書き出し", () => {
       specVersion: string;
       result: AnalysisResult;
     };
-    expect(parsed.specVersion).toBe("0.6.4");
+    expect(parsed.specVersion).toBe("0.6.5");
     // 表示は 1.10 だが、書き出しは倍精度のまま出る（ADR-0003）
     expect(parsed.result.readingAcuity!.raCorrectedLogMAR).toBeCloseTo(
       1.0976966623306477,
@@ -333,6 +334,19 @@ describe("A4 患者・支援者向けレポート", () => {
     // 同じ記録なので推奨サイズは同じ。文字を替えても倍率は掛けない（SPEC §5.7）
     expect(jk.map((g) => g.size)).toEqual(j.map((g) => g.size));
     expect(j[0]!.size).toMatch(/pt$/);
+  });
+
+  it("曲線の MRS は算術平均で、同じ点の SD を添える（ADR-0019、#6）", async () => {
+    await openOutput();
+    const arithmetic = workedExampleResult().mrs.find((m) => m.method === "arithmetic")!;
+    // この記録の自動プラトーは3点以上あり、SD を添える条件を満たす
+    expect(arithmetic.n).toBeGreaterThanOrEqual(3);
+    expect(arithmetic.sdCpm).not.toBeNull();
+
+    const report = within(screen.getByTestId("patient-report"));
+    expect(report.getByTestId("mrs-label")).toHaveTextContent(
+      `MRS ${formatCpm(arithmetic.valueCpm)} ± ${formatCpm(arithmetic.sdCpm)} cpm`,
+    );
   });
 
   it("CPS の算出法をレポート本文に残す", async () => {
