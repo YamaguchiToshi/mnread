@@ -11,7 +11,7 @@
  *   - 判読ゾーンは患者向けレポートにだけ出し、EMR と生データには持ち込まない（ADR-0013）
  */
 
-import { analyze, type AnalysisResult } from "@mnread/core";
+import { analyze, type AnalysisResult, type ReadingZone } from "@mnread/core";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
@@ -20,6 +20,7 @@ import { App } from "../src/App.js";
 import { formatCpm } from "../src/format.js";
 import { CPS_METHOD_LABEL } from "../src/labels.js";
 import { buildEmrText } from "../src/output/emrText.js";
+import { PatientReport } from "../src/output/PatientReport.js";
 import { sampleRequested } from "../src/sample/sampleSession.js";
 import {
   buildExportCsv,
@@ -94,7 +95,7 @@ describe("電子カルテ用テキスト", () => {
   });
 
   it("仕様版とアルゴリズム版を必ず添える（SPEC §10）", () => {
-    expect(text).toContain("仕様 0.6.5 / アルゴリズム 0.5.0");
+    expect(text).toContain("仕様 0.6.6 / アルゴリズム 0.5.0");
   });
 
   it("上書きした判定は理由つきで残る（SPEC §8.4）", () => {
@@ -176,7 +177,7 @@ describe("生データ書き出し", () => {
       specVersion: string;
       result: AnalysisResult;
     };
-    expect(parsed.specVersion).toBe("0.6.5");
+    expect(parsed.specVersion).toBe("0.6.6");
     // 表示は 1.10 だが、書き出しは倍精度のまま出る（ADR-0003）
     expect(parsed.result.readingAcuity!.raCorrectedLogMAR).toBeCloseTo(
       1.0976966623306477,
@@ -279,6 +280,69 @@ describe("A4 患者・支援者向けレポート", () => {
     expect(within(table).queryAllByTestId("zone-point-standard")).toEqual([]);
     expect(screen.queryByTestId("support-lower-standard")).toBeNull();
     expect(screen.getByTestId("support-range")).toHaveTextContent("30 cm で読むとき");
+  });
+
+  it("帯ごとの読む速さを、core の実測範囲から「1分間に約N文字からM文字」で書く（#5）", async () => {
+    await openOutput();
+    const zones = workedExampleResult().zones!;
+    const speedOf = (id: string): HTMLElement | undefined =>
+      screen.queryAllByTestId("zone-speed").find((e) => e.getAttribute("data-zone") === id);
+
+    const effortful = zones.zones.find((z) => z.id === "effortful")!.speedRange!;
+    const comfortable = zones.zones.find((z) => z.id === "comfortable")!.speedRange!;
+    expect(speedOf("effortful")).toHaveTextContent(
+      `1分間に約${formatCpm(effortful.minCpm)}文字から${formatCpm(effortful.maxCpm)}文字`,
+    );
+    expect(speedOf("comfortable")).toHaveTextContent(
+      `1分間に約${formatCpm(comfortable.minCpm)}文字から${formatCpm(comfortable.maxCpm)}文字`,
+    );
+    // 原典 §4 の測定例：努力 124.9〜197.4 cpm、快適（プラトー）394.7〜436.9 cpm
+    expect(speedOf("effortful")).toHaveTextContent(/^1分間に約125文字から197文字$/);
+    expect(speedOf("comfortable")).toHaveTextContent(/^1分間に約395文字から437文字$/);
+    // 不可の帯には速度を書かない
+    expect(speedOf("unreadable")).toBeUndefined();
+  });
+
+  it("読む速さは距離補正の対象ではないので、2距離併記でも大きさの列にまたがる1行で書く", async () => {
+    await openOutput();
+    const table = screen.getByTestId("zone-table");
+    expect(table).toHaveTextContent("15 cm で読むとき");
+    const speeds = screen.getAllByTestId("zone-speed");
+    expect(speeds).toHaveLength(2);
+    for (const cell of speeds) expect(cell).toHaveAttribute("colspan", "2");
+    // 区分・読みやすさ・logMAR は、大きさの行と速さの行にまたがる
+    const effortful = screen
+      .getAllByTestId("zone-row")
+      .find((r) => r.getAttribute("data-zone") === "effortful")!;
+    expect(effortful.querySelector("th")).toHaveAttribute("rowspan", "2");
+  });
+
+  it("標準距離の紙面では、速さの行は大きさの列1つの下に書く", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await enterCleanTwoLimb(user); // 視距離 30cm
+    await user.click(screen.getByTestId("tab-output"));
+    const speeds = screen.getAllByTestId("zone-speed");
+    expect(speeds.length).toBeGreaterThan(0);
+    for (const cell of speeds) expect(cell).toHaveAttribute("colspan", "1");
+  });
+
+  /*
+   * 2距離併記の紙面は、表に速さの行を足すと A4 の本文 267 mm を約 6 mm 超えた。
+   * 曲線を低くして1枚に収める。標準距離の紙面は収まるので既定の高さのまま。
+   */
+  it("2距離併記の紙面だけ、曲線の図を低くして1枚に収める", async () => {
+    await openOutput(); // 15cm
+    const svg = within(screen.getByTestId("patient-report")).getByTestId("speed-curve");
+    expect(svg).toHaveAttribute("viewBox", "0 0 640 340");
+    cleanup();
+
+    const user = userEvent.setup();
+    render(<App />);
+    await enterCleanTwoLimb(user); // 30cm
+    await user.click(screen.getByTestId("tab-output"));
+    const standard = within(screen.getByTestId("patient-report")).getByTestId("speed-curve");
+    expect(standard).toHaveAttribute("viewBox", "0 0 640 400");
   });
 
   it("通常の紙面に透かしを重ねない", async () => {
@@ -489,5 +553,66 @@ describe("見本の紙面", () => {
     expect(sampleRequested("")).toBe(false);
     expect(sampleRequested("?other=1")).toBe(false);
     expect(sampleRequested("?sample")).toBe(true);
+  });
+});
+
+/* ============================================================
+   帯ごとの読む速さ：範囲がないときの書き方（SPEC §8.2.2、#5）
+   ============================================================ */
+
+describe("読む速さの行：範囲がないとき・端が同じとき", () => {
+  /** 努力の帯だけを差し替えた結果。表示の分岐だけを見る */
+  function withEffortful(patch: Partial<ReadingZone>): AnalysisResult {
+    const r = workedExampleResult();
+    const zones = r.zones!;
+    return {
+      ...r,
+      zones: {
+        ...zones,
+        zones: zones.zones.map((z) => (z.id === "effortful" ? { ...z, ...patch } : z)),
+      },
+    };
+  }
+
+  function renderReport(result: AnalysisResult): void {
+    render(<PatientReport result={result} rows={[]} plateauRows={[]} />);
+  }
+
+  function effortfulSpeed(): HTMLElement | undefined {
+    return screen
+      .queryAllByTestId("zone-speed")
+      .find((e) => e.getAttribute("data-zone") === "effortful");
+  }
+
+  function effortfulRow(): HTMLElement {
+    return screen
+      .getAllByTestId("zone-row")
+      .find((r) => r.getAttribute("data-zone") === "effortful")!;
+  }
+
+  it("帯が空（RA > CPS）なら速さの行を置かない。大きさの欄が「該当なし」を示す", () => {
+    // 空の帯に範囲が付いて来ても書かない（表示側の守り）
+    renderReport(
+      withEffortful({ empty: true, speedRange: { minCpm: 10, maxCpm: 20, pointCount: 2 } }),
+    );
+    expect(effortfulSpeed()).toBeUndefined();
+    expect(effortfulRow()).toHaveTextContent("該当なし");
+    expect(effortfulRow().querySelector("th")).toHaveAttribute("rowspan", "1");
+  });
+
+  it("帯の中に点がなければ速さの行を置かない", () => {
+    renderReport(withEffortful({ speedRange: null }));
+    expect(effortfulSpeed()).toBeUndefined();
+    expect(effortfulRow().querySelector("th")).toHaveAttribute("rowspan", "1");
+  });
+
+  it("0 cpm はそのまま「約0文字」と書く（ADR-0002）", () => {
+    renderReport(withEffortful({ speedRange: { minCpm: 0, maxCpm: 140.3, pointCount: 2 } }));
+    expect(effortfulSpeed()).toHaveTextContent(/^1分間に約0文字から140文字$/);
+  });
+
+  it("丸めた両端が同じなら1つだけ書く", () => {
+    renderReport(withEffortful({ speedRange: { minCpm: 79.6, maxCpm: 80.2, pointCount: 2 } }));
+    expect(effortfulSpeed()).toHaveTextContent(/^1分間に約80文字$/);
   });
 });

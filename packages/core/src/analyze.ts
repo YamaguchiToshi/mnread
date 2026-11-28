@@ -127,6 +127,11 @@ export function analyze(
     selected,
     input.viewingDistanceCm,
     spec.standardDistanceCm,
+    {
+      curve,
+      plateau: selectedPlateau,
+      excludedItemIndices: options.manualPlateau?.excludedItemIndices ?? [],
+    },
   );
   const selection = buildSelectionRecord(estimates, selected, options);
 

@@ -1750,6 +1750,23 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
+.zone-table .zone-speed {
+  /* 大きさの列にまたがる副行。大きさと組で読ませるため、上の罫線を消して寄せる */
+  border-top: none;
+  padding-top: 0;
+  padding-bottom: 1.2mm;
+  text-align: center;
+  font-size: 8.5pt;
+  color: #333;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.zone-table .has-speed > .zone-num:not([rowspan]) {
+  border-bottom: none;
+  padding-bottom: 0.3mm;
+}
+
 .zone-table th[scope="row"] {
   font-size: 11pt;
   font-weight: 700;

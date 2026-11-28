@@ -322,3 +322,25 @@ describe("CPS の札の位置（#6）", () => {
     expect(Number(cps.getAttribute("y"))).toBe(lineTop + 12);
   });
 });
+
+describe("図の高さ（viewHeight、#5）", () => {
+  it("低くした図では、描画域・0 cpm の帯・CPS の線もその高さの中に収まる", () => {
+    render(<SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} viewHeight={340} />);
+    const svg = screen.getByTestId("speed-curve");
+    expect(svg).toHaveAttribute("viewBox", "0 0 640 340");
+
+    // 下余白 48 の上に、0 cpm の帯の下端が来る
+    const band = screen.getByTestId("zero-band").querySelector("rect")!;
+    expect(Number(band.getAttribute("y")) + Number(band.getAttribute("height"))).toBe(340 - 48);
+    // CPS の線は対数領域の下端まで（帯より上）
+    const cpsLine = screen.getByTestId("cps-line").querySelector("line")!;
+    expect(Number(cpsLine.getAttribute("y2"))).toBeLessThan(Number(band.getAttribute("y")));
+  });
+
+  it("既定の高さは 400", () => {
+    render(<SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} />);
+    expect(screen.getByTestId("speed-curve")).toHaveAttribute("viewBox", "0 0 640 400");
+    const band = screen.getByTestId("zero-band").querySelector("rect")!;
+    expect(Number(band.getAttribute("y")) + Number(band.getAttribute("height"))).toBe(400 - 48);
+  });
+});

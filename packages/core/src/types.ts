@@ -11,7 +11,7 @@
  */
 
 /** SPEC.md の版。解析結果に必ず含める。 */
-export const SPEC_VERSION = "0.6.5";
+export const SPEC_VERSION = "0.6.6";
 
 /** 算出結果が変わりうる変更で必ず上げる（SPEC §10）。 */
 export const ALGORITHM_VERSION = "0.5.0";
@@ -359,6 +359,22 @@ export interface ReadingZone {
   readonly maxPointAtStandard: number | null;
   /** min >= max。RA > CPS の退化で「努力」が空になる場合に true（SPEC §5.8） */
   readonly empty: boolean;
+  /**
+   * この帯で実測した読む速さの範囲（SPEC §5.8「帯ごとの読む速さ」、#5）。
+   *
+   * 不可の帯は常に `null`。努力の帯は帯の中の曲線上の点（0 cpm を含む、検者の
+   * 除外を除く）、快適の帯は主値のプラトー P の点から取る。帯が空か点がなければ
+   * `null`。0 cpm は欠測ではないので、そのまま範囲に入る（ADR-0002）。
+   */
+  readonly speedRange: ZoneSpeedRange | null;
+}
+
+/** 帯の中で実測した速度の最小〜最大（cpm、丸めない） */
+export interface ZoneSpeedRange {
+  readonly minCpm: number;
+  readonly maxCpm: number;
+  /** 範囲を取った点の数 */
+  readonly pointCount: number;
 }
 
 export interface ReadingZoneSet {

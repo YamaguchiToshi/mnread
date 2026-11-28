@@ -23,11 +23,11 @@
  * ラスタ化を伴う手段は用いない（PLAN §2）。
  */
 
-import type { AnalysisResult, ReadingZone } from "@mnread/core";
-import type { JSX } from "react";
+import type { AnalysisResult, ReadingZone, ZoneSpeedRange } from "@mnread/core";
+import { Fragment, type JSX } from "react";
 
 import { SpeedCurve } from "../components/SpeedCurve.js";
-import { formatFixed, formatLogMAR } from "../format.js";
+import { formatCpm, formatFixed, formatLogMAR } from "../format.js";
 import {
   CPS_METHOD_LABEL,
   CPS_METHOD_SHORT,
@@ -53,6 +53,16 @@ export interface PatientReportProps {
    */
   readonly sample?: boolean;
 }
+
+/**
+ * 2距離併記の紙面での曲線の高さ（viewBox 単位、既定 400）。
+ *
+ * 判読ゾーンの表は2距離併記で列が増え、帯ごとの読む速さの副行（#5）を足すと
+ * A4 の本文 267 mm を約 6 mm 超えた。縦軸は 1〜1000 cpm の4桁あって余裕が
+ * あるので、字や余白ではなく図の高さで吸収する。標準距離の紙面は収まるので
+ * 既定の高さのまま。
+ */
+const REPORT_CURVE_HEIGHT_TWO_DISTANCES = 340;
 
 export function PatientReport({
   result,
@@ -179,31 +189,58 @@ export function PatientReport({
                 )}
               </thead>
               <tbody>
-                {zones.zones.map((zone) => (
-                  <tr
-                    key={zone.id}
-                    className={`zone-row zone-${zone.id}`}
-                    data-testid="zone-row"
-                    data-zone={zone.id}
-                    data-empty={zone.empty}
-                  >
-                    <th scope="row">{ZONE_SHORT[zone.id]}</th>
-                    <td>{ZONE_LABEL[zone.id]}</td>
-                    <td className="zone-num">
-                      {pointRange(zone.minPoint, zone.maxPoint, zone.empty)}
-                    </td>
-                    {zones.nonStandardDistance && (
-                      <td className="zone-num" data-testid="zone-point-standard">
-                        {pointRange(
-                          zone.minPointAtStandard,
-                          zone.maxPointAtStandard,
-                          zone.empty,
+                {zones.zones.map((zone) => {
+                  /*
+                    帯ごとの読む速さ（#5）は、大きさの列にまたがる副行に書く。
+                    速さは距離補正の対象ではないので、2距離併記でも1行だけで、
+                    どちらかの距離の列にぶら下げない。範囲がない帯（不可・空の帯・
+                    点のない帯）には副行を置かない。
+                  */
+                  const speed = zone.empty ? null : zone.speedRange;
+                  const span = speed === null ? 1 : 2;
+                  return (
+                    <Fragment key={zone.id}>
+                      <tr
+                        className={`zone-row zone-${zone.id}${speed === null ? "" : " has-speed"}`}
+                        data-testid="zone-row"
+                        data-zone={zone.id}
+                        data-empty={zone.empty}
+                      >
+                        <th scope="row" rowSpan={span}>
+                          {ZONE_SHORT[zone.id]}
+                        </th>
+                        <td rowSpan={span}>{ZONE_LABEL[zone.id]}</td>
+                        <td className="zone-num">
+                          {pointRange(zone.minPoint, zone.maxPoint, zone.empty)}
+                        </td>
+                        {zones.nonStandardDistance && (
+                          <td className="zone-num" data-testid="zone-point-standard">
+                            {pointRange(
+                              zone.minPointAtStandard,
+                              zone.maxPointAtStandard,
+                              zone.empty,
+                            )}
+                          </td>
                         )}
-                      </td>
-                    )}
-                    <td className="zone-num">{logMARRange(zone)}</td>
-                  </tr>
-                ))}
+                        <td className="zone-num" rowSpan={span}>
+                          {logMARRange(zone)}
+                        </td>
+                      </tr>
+                      {speed !== null && (
+                        <tr className={`zone-speed-row zone-${zone.id}`}>
+                          <td
+                            className="zone-speed"
+                            colSpan={zones.nonStandardDistance ? 2 : 1}
+                            data-testid="zone-speed"
+                            data-zone={zone.id}
+                          >
+                            {speedRangeText(speed)}
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
 
@@ -375,6 +412,9 @@ export function PatientReport({
         <SpeedCurve
           rows={rows}
           focusedRowIndex={null}
+          {...(zones?.nonStandardDistance === true
+            ? { viewHeight: REPORT_CURVE_HEIGHT_TWO_DISTANCES }
+            : {})}
           overlay={{
             plateauRows,
             manual: result.selection.cpsMethod === "manual_visual_2002",
@@ -428,6 +468,17 @@ function pointRange(min: number | null, max: number | null, empty: boolean): str
   if (min === null || max === null) return "—";
   if (empty) return "該当なし";
   return `${formatFixed(min, 0)} 〜 ${formatFixed(max, 0)} pt`;
+}
+
+/**
+ * 帯ごとの読む速さ（SPEC §5.8・§8.2.2）。core が返した実測の最小〜最大を、
+ * 丸めて「1分間に約 N 文字から M 文字」と書くだけで、ここで範囲は求めない
+ * （ADR-0010）。0 cpm は実測値なので、そのまま「約0文字」と書く。
+ */
+function speedRangeText(range: ZoneSpeedRange): string {
+  const min = formatCpm(range.minCpm);
+  const max = formatCpm(range.maxCpm);
+  return min === max ? `1分間に約${min}文字` : `1分間に約${min}文字から${max}文字`;
 }
 
 function logMARRange(zone: ReadingZone): string {

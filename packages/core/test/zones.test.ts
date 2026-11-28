@@ -27,12 +27,18 @@ import {
 } from "../src/index.js";
 import type {
   CpsEstimate,
+  CurvePoint,
   ItemStatus,
   ReadingAcuityResult,
+  ReadingZone,
   SessionInput,
+  ZoneSpeedSource,
 } from "../src/index.js";
 
 const spec = VARIANT_SPECS["MNREAD-J"];
+
+/** 速度の範囲を見ないテストで渡す、点のない入力 */
+const NO_SPEEDS: ZoneSpeedSource = { curve: [], plateau: [], excludedItemIndices: [] };
 const exp = fx.expectedFullPrecision;
 
 function workedExample(overrides: Partial<SessionInput> = {}): SessionInput {
@@ -174,11 +180,11 @@ describe("ゾーンを出さない条件", () => {
   });
 
   it("RA が算出できなければゾーンは null", () => {
-    expect(readingZones(null, estimableCps(1.0), 30, 30)).toBeNull();
+    expect(readingZones(null, estimableCps(1.0), 30, 30, NO_SPEEDS)).toBeNull();
   });
 
   it("CPS 推定値が null でもゾーンは null", () => {
-    expect(readingZones(acuity(0.5), null, 30, 30)).toBeNull();
+    expect(readingZones(acuity(0.5), null, 30, 30, NO_SPEEDS)).toBeNull();
   });
 });
 
@@ -247,7 +253,7 @@ describe("RA > CPS の退化（SPEC §5.8）", () => {
    ============================================================ */
 
 describe("classifyZone()", () => {
-  const zones = readingZones(acuity(0.5), estimableCps(1.0), 30, 30)!;
+  const zones = readingZones(acuity(0.5), estimableCps(1.0), 30, 30, NO_SPEEDS)!;
 
   it("境界は下側の帯に含まれない（半開区間 [min, max)）", () => {
     expect(classifyZone(zones, 0.5)).toBe("effortful");
@@ -373,3 +379,173 @@ function estimableCps(cpsCorrectedLogMAR: number): CpsEstimate {
     fit: null,
   };
 }
+
+/* ============================================================
+   帯ごとの読む速さ（SPEC §5.8、#5）
+   ============================================================ */
+
+/** 曲線上の点。距離補正 0 なので補正後とチャートの logMAR は同じ */
+function point(itemIndex: number, logMAR: number, speedCpm: number): CurvePoint {
+  return {
+    itemIndex,
+    levelIndex: itemIndex,
+    chartLogMAR: logMAR,
+    correctedLogMAR: logMAR,
+    speedCpm,
+    timeSec: speedCpm > 0 ? 1800 / speedCpm : null,
+    errorCount: 0,
+  };
+}
+
+function zoneOf(zones: { zones: readonly ReadingZone[] }, id: ReadingZone["id"]): ReadingZone {
+  return zones.zones.find((z) => z.id === id)!;
+}
+
+describe("帯ごとの読む速さ（SPEC §5.8）", () => {
+  it("原典 §4 測定例：努力は帯の中の実測点、快適はプラトー P の範囲（丸めない）", () => {
+    const r = analyzed(workedExample());
+    const zones = r.zones!;
+    const speedAt = (chartLogMAR: number): number =>
+      r.items.find((i) => Math.abs(i.chartLogMAR - chartLogMAR) < 1e-9)!.speedCpm!;
+
+    // 15cm 測定で補正 +0.301。RA 1.098 ≦ L < CPS 1.401 に入るのはチャート 1.0 / 0.9 / 0.8
+    const effortful = zoneOf(zones, "effortful").speedRange!;
+    const band = [speedAt(1.0), speedAt(0.9), speedAt(0.8)];
+    expect(effortful.minCpm).toBe(Math.min(...band));
+    expect(effortful.maxCpm).toBe(Math.max(...band));
+    expect(effortful.pointCount).toBe(3);
+    // RA の直下（チャート 0.7、補正後 1.001）は入らない
+    expect(effortful.minCpm).toBeGreaterThan(speedAt(0.7));
+
+    // 快適はプラトー P（MRS と同じ点）の範囲
+    const plateau = r.cps.find((e) => e.method === r.selection.cpsMethod)!.plateauItemIndices;
+    const pSpeeds = plateau.map((i) => r.items[i]!.speedCpm!);
+    const comfortable = zoneOf(zones, "comfortable").speedRange!;
+    expect(comfortable.minCpm).toBe(Math.min(...pSpeeds));
+    expect(comfortable.maxCpm).toBe(Math.max(...pSpeeds));
+    expect(comfortable.pointCount).toBe(plateau.length);
+    expect(r.mrs.find((m) => m.method === "arithmetic")!.n).toBe(plateau.length);
+
+    // 不可の帯には速度を持ち込まない
+    expect(zoneOf(zones, "unreadable").speedRange).toBeNull();
+  });
+
+  it("境界は [RA, CPS)：RA ちょうどの点は努力に入り、CPS ちょうどの点は入らない", () => {
+    const curve = [
+      point(0, 1.1, 300),
+      point(1, 1.0, 280), // CPS：快適側
+      point(2, 0.8, 150),
+      point(3, 0.5, 40), // RA ちょうど：努力側
+      point(4, 0.4, 20), // RA 未満：不可
+    ];
+    const zones = readingZones(acuity(0.5), estimableCps(1.0), 30, 30, {
+      curve,
+      plateau: [curve[0]!, curve[1]!],
+      excludedItemIndices: [],
+    })!;
+    expect(zoneOf(zones, "effortful").speedRange).toEqual({ minCpm: 40, maxCpm: 150, pointCount: 2 });
+    expect(zoneOf(zones, "comfortable").speedRange).toEqual({
+      minCpm: 280,
+      maxCpm: 300,
+      pointCount: 2,
+    });
+    expect(zoneOf(zones, "unreadable").speedRange).toBeNull();
+  });
+
+  it("0 cpm は実測値なので、そのまま範囲の下限になる（ADR-0002）", () => {
+    const curve = [point(0, 1.0, 280), point(1, 0.8, 0), point(2, 0.7, 60)];
+    const zones = readingZones(acuity(0.5), estimableCps(1.0), 30, 30, {
+      curve,
+      plateau: [curve[0]!],
+      excludedItemIndices: [],
+    })!;
+    expect(zoneOf(zones, "effortful").speedRange).toEqual({ minCpm: 0, maxCpm: 60, pointCount: 2 });
+  });
+
+  it("検者が除外した点は、努力の帯の範囲に入れない", () => {
+    const curve = [point(0, 1.0, 280), point(1, 0.8, 900), point(2, 0.7, 60)];
+    const zones = readingZones(acuity(0.5), estimableCps(1.0), 30, 30, {
+      curve,
+      plateau: [curve[0]!],
+      excludedItemIndices: [1],
+    })!;
+    expect(zoneOf(zones, "effortful").speedRange).toEqual({ minCpm: 60, maxCpm: 60, pointCount: 1 });
+  });
+
+  it("快適の帯は P に限る。CPS より大きくても P の外の点は入れない", () => {
+    const curve = [point(0, 1.3, 120), point(1, 1.2, 290), point(2, 1.1, 300), point(3, 1.0, 280)];
+    const zones = readingZones(acuity(0.5), estimableCps(1.0), 30, 30, {
+      curve,
+      plateau: [curve[1]!, curve[2]!, curve[3]!],
+      excludedItemIndices: [],
+    })!;
+    expect(zoneOf(zones, "comfortable").speedRange).toEqual({
+      minCpm: 280,
+      maxCpm: 300,
+      pointCount: 3,
+    });
+  });
+
+  it("帯の中に点がなければ null（範囲がないことを数値で表さない）", () => {
+    const curve = [point(0, 1.0, 280), point(1, 0.4, 20)];
+    const zones = readingZones(acuity(0.95), estimableCps(1.0), 30, 30, {
+      curve,
+      plateau: [curve[0]!],
+      excludedItemIndices: [],
+    })!;
+    const effortful = zoneOf(zones, "effortful");
+    expect(effortful.empty).toBe(false);
+    expect(effortful.speedRange).toBeNull();
+  });
+
+  it("努力の帯が空（RA > CPS）なら、点があっても null", () => {
+    const curve = [point(0, 1.3, 280), point(1, 1.2, 250), point(2, 1.1, 260)];
+    const zones = readingZones(acuity(1.25), estimableCps(1.1), 30, 30, {
+      curve,
+      plateau: [curve[2]!],
+      excludedItemIndices: [],
+    })!;
+    const effortful = zoneOf(zones, "effortful");
+    expect(effortful.empty).toBe(true);
+    expect(effortful.speedRange).toBeNull();
+  });
+
+  it("快適の範囲は P の実測 cpm そのもので、測定距離が違っても補正を掛けない", () => {
+    const at30 = analyzed(workedExample({ viewingDistanceCm: 30 })).zones!;
+    const at15 = analyzed(workedExample()).zones!;
+    // 境界は距離補正で動くので、同じ点の集合になるとは限らない。快適は P の点の速度そのもの
+    const r = analyzed(workedExample({ viewingDistanceCm: 30 }));
+    const plateau = r.cps.find((e) => e.method === r.selection.cpsMethod)!.plateauItemIndices;
+    const pSpeeds = plateau.map((i) => r.items[i]!.speedCpm!);
+    expect(zoneOf(at30, "comfortable").speedRange!.maxCpm).toBe(Math.max(...pSpeeds));
+    expect(zoneOf(at15, "comfortable").speedRange!.maxCpm).toBe(Math.max(...pSpeeds));
+  });
+
+  it("analyze()：検者の除外とプラトー選択がそのまま範囲に効く", () => {
+    const base = analyzed(workedExample());
+    const effortfulIdx = base.items
+      .filter((i) => i.correctedLogMAR !== null && i.speedCpm !== null)
+      .filter(
+        (i) =>
+          i.correctedLogMAR! >= base.zones!.raCorrectedLogMAR &&
+          i.correctedLogMAR! < base.zones!.cpsCorrectedLogMAR,
+      )
+      .map((i) => i.index);
+    const slowest = effortfulIdx.reduce((a, b) =>
+      base.items[b]!.speedCpm! < base.items[a]!.speedCpm! ? b : a,
+    );
+    const plateau = base.cps.find((e) => e.method === "plateau_sdev_v1")!.plateauItemIndices;
+
+    const r = analyzed(workedExample(), {
+      manualPlateau: {
+        plateauItemIndices: plateau,
+        excludedItemIndices: [slowest],
+        exclusionReasons: { [slowest]: "test" },
+      },
+    });
+    expect(r.selection.cpsMethod).toBe("manual_visual_2002");
+    const effortful = zoneOf(r.zones!, "effortful").speedRange!;
+    expect(effortful.pointCount).toBe(effortfulIdx.length - 1);
+    expect(effortful.minCpm).toBeGreaterThan(base.items[slowest]!.speedCpm!);
+  });
+});
