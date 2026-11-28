@@ -38,6 +38,8 @@ const OVERLAY: CurveOverlay = {
   cpsMethodLabel: "目視",
   cpsCorrectedLogMAR: 1.0,
   mrsCpm: 251.25,
+  mrsSdCpm: 8.77,
+  mrsN: 4,
   excludedRows: [],
 };
 
@@ -162,5 +164,161 @@ describe("MRS の札の位置", () => {
     for (let i = 1; i < vertices.length; i += 1) {
       expect(segmentHits(vertices[i - 1]!, vertices[i]!, box)).toBe(false);
     }
+  });
+});
+
+/*
+ * SD の添え方（SPEC §8.3、ADR-0019、#6）。
+ * 札の MRS は算術平均で、SD は同じプラトー点の標本SD（どちらも core の返り値）。
+ * n < 3 では SD を出さない。
+ */
+describe("MRS の札の SD", () => {
+  function label(): string {
+    return screen.getByTestId("mrs-label").textContent ?? "";
+  }
+
+  it("n ≥ 3 なら「MRS 平均 ± SD cpm」と書く", () => {
+    render(<SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} />);
+    expect(label()).toBe("MRS 251 ± 9 cpm");
+    expect(screen.getByTestId("mrs-line")).toHaveAttribute("data-sd", "8.77");
+  });
+
+  it("n = 2 なら SD があっても出さない（2点の差そのものであり不安定）", () => {
+    render(
+      <SpeedCurve
+        rows={rows()}
+        focusedRowIndex={null}
+        overlay={{ ...OVERLAY, plateauRows: [0, 1], mrsCpm: 255.5, mrsSdCpm: 7.78, mrsN: 2 }}
+      />,
+    );
+    expect(label()).toBe("MRS 256 cpm");
+    expect(screen.getByTestId("mrs-line")).not.toHaveAttribute("data-sd");
+  });
+
+  it("n = 1（SD が定義されない）なら出さない", () => {
+    render(
+      <SpeedCurve
+        rows={rows()}
+        focusedRowIndex={null}
+        overlay={{ ...OVERLAY, plateauRows: [0], mrsCpm: 250, mrsSdCpm: null, mrsN: 1 }}
+      />,
+    );
+    expect(label()).toBe("MRS 250 cpm");
+  });
+
+  it("読み取り専用の図（レポート）の説明文で、MRS と「±」の意味を書く", () => {
+    const { unmount } = render(
+      <SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} />,
+    );
+    const caption = () => document.querySelector("figcaption")!.textContent ?? "";
+    expect(caption()).toContain("MRS（最大読書速度）は、その範囲の読む速さの平均");
+    expect(caption()).toContain("「±」のあとの数はばらつき（標準偏差）");
+    unmount();
+
+    // SD を出さないときは「±」の説明もしない
+    render(
+      <SpeedCurve
+        rows={rows()}
+        focusedRowIndex={null}
+        overlay={{ ...OVERLAY, mrsSdCpm: 7.78, mrsN: 2 }}
+      />,
+    );
+    expect(caption()).toContain("MRS（最大読書速度）は、その範囲の読む速さの平均です。");
+    expect(caption()).not.toContain("±");
+  });
+});
+
+describe("CPS の札の位置（#6）", () => {
+  /** 原典の測定例と同じ形：狭いプラトーが図の上端近くにあり、手前の立ち上がりが急 */
+  const MANUAL_SHAPE = [404.5, 436.9, 394.7, 177.7, 197.4, 124.9, 21.6, 3.7, 0];
+
+  it("原典の測定例の形でも、CPS の札は線の下端にあって MRS の札と重ならない", () => {
+    stubTextBBox();
+    render(
+      <SpeedCurve
+        rows={rows(MANUAL_SHAPE)}
+        focusedRowIndex={null}
+        overlay={{
+          ...OVERLAY,
+          plateauRows: [0, 1, 2],
+          cpsCorrectedLogMAR: 1.1,
+          mrsCpm: 412.04,
+          mrsSdCpm: 22.07,
+          mrsN: 3,
+        }}
+      />,
+    );
+
+    const cps = screen.getByTestId("cps-label");
+    expect(cps).toHaveAttribute("data-at-bottom", "true");
+    // 描かれた位置そのものが下端にある（配置の結果を描画に使っている）
+    const lineBottom = Number(screen.getByTestId("cps-line").querySelector("line")!.getAttribute("y2"));
+    expect(Number(cps.getAttribute("y"))).toBeGreaterThan(lineBottom - 2 * (LABEL.ascent + LABEL.descent));
+
+    const box = labelBox();
+    const cx = Number(cps.getAttribute("x"));
+    const cy = Number(cps.getAttribute("y"));
+    const cx1 = cps.getAttribute("text-anchor") === "end" ? cx - LABEL.width : cx;
+    const cpsBox = { x1: cx1, y1: cy - LABEL.ascent, x2: cx1 + LABEL.width, y2: cy + LABEL.descent };
+    expect(
+      box.x1 < cpsBox.x2 && cpsBox.x1 < box.x2 && box.y1 < cpsBox.y2 && cpsBox.y1 < box.y2,
+    ).toBe(false);
+  });
+
+  it("ぶつからなければ CPS の札は線の下端（横軸の側）", () => {
+    stubTextBBox();
+    render(<SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} />);
+    const cps = screen.getByTestId("cps-label");
+    expect(cps).toHaveAttribute("data-at-bottom", "true");
+    const lineBottom = Number(screen.getByTestId("cps-line").querySelector("line")!.getAttribute("y2"));
+    expect(Number(cps.getAttribute("y"))).toBe(lineBottom - 6 - LABEL.descent);
+  });
+
+  it("寸法が無くても（初回の描画）、CPS の札は線の下端", () => {
+    render(<SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} />);
+    const cps = screen.getByTestId("cps-label");
+    expect(cps).toHaveAttribute("data-at-bottom", "true");
+    const lineBottom = Number(screen.getByTestId("cps-line").querySelector("line")!.getAttribute("y2"));
+    const y = Number(cps.getAttribute("y"));
+    expect(y).toBeLessThan(lineBottom);
+    expect(y).toBeGreaterThan(lineBottom - 12);
+  });
+
+  it("MRS の線が無い（プラトー未確定）ときも、CPS の札は線の下端", () => {
+    stubTextBBox();
+    render(
+      <SpeedCurve
+        rows={rows()}
+        focusedRowIndex={null}
+        overlay={{ ...OVERLAY, mrsCpm: null, mrsSdCpm: null, mrsN: 0 }}
+      />,
+    );
+    expect(document.querySelector(".overlay-label-mrs")).toBeNull();
+    const cps = screen.getByTestId("cps-label");
+    expect(cps).toHaveAttribute("data-at-bottom", "true");
+    const lineBottom = Number(screen.getByTestId("cps-line").querySelector("line")!.getAttribute("y2"));
+    expect(Number(cps.getAttribute("y"))).toBe(lineBottom - 6 - LABEL.descent);
+  });
+
+  it("プラトーが横軸のすぐ上にあって下端が塞がるときは、CPS の札を線の上端へ移す", () => {
+    stubTextBBox();
+    render(
+      <SpeedCurve
+        rows={rows([1.5, 1.6, 1.4, 1.2, 0])}
+        focusedRowIndex={null}
+        overlay={{
+          ...OVERLAY,
+          plateauRows: [0, 1, 2],
+          cpsCorrectedLogMAR: 1.1,
+          mrsCpm: 1.5,
+          mrsSdCpm: 0.1,
+          mrsN: 3,
+        }}
+      />,
+    );
+    const cps = screen.getByTestId("cps-label");
+    expect(cps).toHaveAttribute("data-at-bottom", "false");
+    const lineTop = Number(screen.getByTestId("cps-line").querySelector("line")!.getAttribute("y1"));
+    expect(Number(cps.getAttribute("y"))).toBe(lineTop + 12);
   });
 });

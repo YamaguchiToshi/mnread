@@ -37,7 +37,7 @@ import {
 import { formatCpm, formatLogMAR } from "../format.js";
 import type { RowView } from "../session/derive.js";
 
-import { placeMrsLabel, type Box, type LabelSize } from "./labelPlacement.js";
+import { cpsBottomBaseline, placeCurveLabels, type LabelSize } from "./labelPlacement.js";
 
 const WIDTH = 640;
 const HEIGHT = 400;
@@ -55,6 +55,12 @@ const PLOT_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom;
 const ZERO_ROW_HEIGHT = 22;
 const AXIS_BREAK_GAP = 14;
 
+/**
+ * MRS の札に SD を添える最小の点数（SPEC §8.3、ADR-0019）。
+ * n = 2 の標本SDは2点の差そのもので、ばらつきの推定として不安定である。
+ */
+const MRS_SD_MIN_N = 3;
+
 /** 対数目盛の上端の桁。原典 図4 に合わせ 10^3 = 1000 cpm を既定とする。 */
 const DEFAULT_TOP_EXPONENT = 3;
 
@@ -70,8 +76,15 @@ export interface CurveOverlay {
   /** 凡例に出す算出法。値だけを出さないための必須項目（ADR-0006） */
   readonly cpsMethodLabel: string;
   readonly cpsCorrectedLogMAR: number | null;
-  /** プラトー内速度の算術平均（標準値）。他2方式は判定パネルに併記する */
+  /**
+   * プラトー内速度の算術平均（標準値）。他2方式は判定パネルに併記する。
+   * 患者向けの紙もこの値だけを出す（ADR-0019）
+   */
   readonly mrsCpm: number | null;
+  /** 同じプラトー点の速度の標本SD（core の `sdCpm`）。n = 1 では null */
+  readonly mrsSdCpm: number | null;
+  /** プラトー点数（core の `n`） */
+  readonly mrsN: number;
   /** 外れ値として除外された行 */
   readonly excludedRows: readonly number[];
 }
@@ -104,16 +117,6 @@ function sameSize(a: LabelSize | null, b: LabelSize | null): boolean {
     Math.abs(a.width - b.width) < 0.5 &&
     Math.abs(a.ascent - b.ascent) < 0.5 &&
     Math.abs(a.descent - b.descent) < 0.5
-  );
-}
-
-function sameBox(a: Box | null, b: Box | null): boolean {
-  if (a === null || b === null) return a === b;
-  return (
-    Math.abs(a.x1 - b.x1) < 0.5 &&
-    Math.abs(a.y1 - b.y1) < 0.5 &&
-    Math.abs(a.x2 - b.x2) < 0.5 &&
-    Math.abs(a.y2 - b.y2) < 0.5
   );
 }
 
@@ -226,6 +229,11 @@ export function SpeedCurve({
   // MRS の線はプラトーの範囲にだけ引く。全域に延ばすと「どのサイズでもこの速度」
   // と読めてしまうが、MRS はプラトー内の平均である（SPEC §8.3）。
   const mrsY = overlay?.mrsCpm === null || overlay?.mrsCpm === undefined ? null : toY(overlay.mrsCpm);
+  /** 札に「± SD」を添えるか。値は core の返り値をそのまま使う（ADR-0010） */
+  const mrsSd =
+    overlay !== null && overlay.mrsN >= MRS_SD_MIN_N && overlay.mrsSdCpm !== null
+      ? overlay.mrsSdCpm
+      : null;
   const mrsSpan =
     plateauPoints.length === 0
       ? null
@@ -288,24 +296,28 @@ export function SpeedCurve({
   const labelOnLeft = (x: number): boolean => x > MARGIN.left + PLOT_WIDTH * 0.6;
 
   /*
-   * MRS の札の位置（labelPlacement.ts）。
+   * MRS と CPS の札の位置（labelPlacement.ts）。
    *
-   * 札は区間の端から内側へ伸ばす。どちらの端からか、線の上か下かを、ブラウザが
-   * 実際に描いた札の寸法を使って、点・折れ線・CPS の線と札に重ならないように
-   * 選ぶ。寸法は SVG の座標系の値なので、図の拡大縮小や印刷倍率に左右されない。
-   * レポートの2段組みで図中の字を拡大しても、測り直した寸法で選び直す。
+   * MRS の札は区間の端から内側へ伸ばす。どちらの端からか、線の上か下かを、
+   * ブラウザが実際に描いた札の寸法を使って、点・折れ線・CPS の線と札に
+   * 重ならないように選ぶ。CPS の札は横軸の値なので、ふだんは線の下端（横軸の
+   * すぐ上）に置き、そこが塞がるか MRS の札とぶつかるときだけ上端へ移す。寸法は SVG の座標系の値なので、図の拡大縮小や印刷倍率に
+   * 左右されない。レポートの2段組みで図中の字を拡大しても、測り直した寸法で
+   * 選び直す。
    */
   const mrsLabelRef = useRef<SVGTextElement | null>(null);
   const cpsLabelRef = useRef<SVGTextElement | null>(null);
-  const [labelBoxes, setLabelBoxes] = useState<{
+  const [labelSizes, setLabelSizes] = useState<{
     readonly mrs: LabelSize | null;
-    readonly cps: Box | null;
+    readonly cps: LabelSize | null;
   }>({ mrs: null, cps: null });
 
-  const mrsPlacement =
+  const cpsLabelX = cpsX === null ? 0 : labelOnLeft(cpsX) ? cpsX - 4 : cpsX + 4;
+  const cpsLabelAnchor = cpsX !== null && labelOnLeft(cpsX) ? "end" : "start";
+  const labelPlacement =
     mrsY === null || mrsSpan === null
       ? null
-      : placeMrsLabel(
+      : placeCurveLabels(
           {
             lineY: mrsY,
             spanX1: mrsSpan.x1,
@@ -324,10 +336,14 @@ export function SpeedCurve({
               y2: toY(p.speedCpm),
             })),
             cpsX,
-            cpsLabel: cpsX === null ? null : labelBoxes.cps,
+            cpsLabelX,
+            cpsLabelAnchor,
           },
-          labelBoxes.mrs,
+          labelSizes,
         );
+  const mrsPlacement = labelPlacement?.mrs ?? null;
+  /** MRS の線が無いとき（プラトー未確定）も、CPS の札は線の下端 */
+  const cpsLabelY = labelPlacement?.cpsY ?? cpsBottomBaseline(logBottom, labelSizes.cps);
 
   /*
    * 描いた札を測る。描画の直後・表示の前に走るので、測り直して置き直しても
@@ -352,23 +368,22 @@ export function SpeedCurve({
       const box = el.getBBox();
       return box.width > 0 ? box : null;
     };
-    const mrsBox = measure(mrsLabelRef.current);
-    const baseline = Number(mrsLabelRef.current?.getAttribute("y"));
-    const mrs: LabelSize | null =
-      mrsBox === null || !Number.isFinite(baseline)
+    /** 寸法は基線からの上下で持つ。置き直しても変わらない */
+    const sizeOf = (el: SVGTextElement | null): LabelSize | null => {
+      const box = measure(el);
+      const baseline = Number(el?.getAttribute("y"));
+      return box === null || !Number.isFinite(baseline)
         ? null
         : {
-            width: mrsBox.width,
-            ascent: baseline - mrsBox.y,
-            descent: mrsBox.y + mrsBox.height - baseline,
+            width: box.width,
+            ascent: baseline - box.y,
+            descent: box.y + box.height - baseline,
           };
-    const cpsBox = measure(cpsLabelRef.current);
-    const cps: Box | null =
-      cpsBox === null
-        ? null
-        : { x1: cpsBox.x, y1: cpsBox.y, x2: cpsBox.x + cpsBox.width, y2: cpsBox.y + cpsBox.height };
-    setLabelBoxes((prev) =>
-      sameSize(prev.mrs, mrs) && sameBox(prev.cps, cps) ? prev : { mrs, cps },
+    };
+    const mrs = sizeOf(mrsLabelRef.current);
+    const cps = sizeOf(cpsLabelRef.current);
+    setLabelSizes((prev) =>
+      sameSize(prev.mrs, mrs) && sameSize(prev.cps, cps) ? prev : { mrs, cps },
     );
   });
 
@@ -517,7 +532,11 @@ export function SpeedCurve({
 
         {/* MRS の水平線。プラトーの範囲にのみ引く */}
         {mrsY !== null && mrsSpan !== null && mrsPlacement !== null && (
-          <g data-testid="mrs-line" data-cpm={overlay?.mrsCpm ?? undefined}>
+          <g
+            data-testid="mrs-line"
+            data-cpm={overlay?.mrsCpm ?? undefined}
+            data-sd={mrsSd ?? undefined}
+          >
             <line className="mrs-line" x1={mrsSpan.x1} x2={mrsSpan.x2} y1={mrsY} y2={mrsY} />
             <text
               ref={mrsLabelRef}
@@ -527,7 +546,9 @@ export function SpeedCurve({
               textAnchor={mrsPlacement.anchor}
               data-testid="mrs-label"
             >
-              MRS {formatCpm(overlay?.mrsCpm ?? null)} cpm
+              {mrsSd === null
+                ? `MRS ${formatCpm(overlay?.mrsCpm ?? null)} cpm`
+                : `MRS ${formatCpm(overlay?.mrsCpm ?? null)} ± ${formatCpm(mrsSd)} cpm`}
             </text>
           </g>
         )}
@@ -543,9 +564,11 @@ export function SpeedCurve({
             <text
               ref={cpsLabelRef}
               className="overlay-label"
-              x={labelOnLeft(cpsX) ? cpsX - 4 : cpsX + 4}
-              y={MARGIN.top + 12}
-              textAnchor={labelOnLeft(cpsX) ? "end" : "start"}
+              x={cpsLabelX}
+              y={cpsLabelY}
+              textAnchor={cpsLabelAnchor}
+              data-testid="cps-label"
+              data-at-bottom={labelPlacement?.cpsAtBottom ?? true}
             >
               CPS {formatLogMAR(overlay?.cpsCorrectedLogMAR ?? null)}（
               {overlay?.cpsMethodLabel}）
@@ -703,6 +726,10 @@ export function SpeedCurve({
           <>
             横軸は文字の大きさ（右ほど大きい）、縦軸は読む速さです。縦の線から右が
             「最も速く読める」範囲にあたります。
+            {overlay.mrsCpm !== null &&
+              (mrsSd === null
+                ? "MRS（最大読書速度）は、その範囲の読む速さの平均です。"
+                : "MRS（最大読書速度）は、その範囲の読む速さの平均で、「±」のあとの数はばらつき（標準偏差）です。")}
           </>
         )}
       </figcaption>

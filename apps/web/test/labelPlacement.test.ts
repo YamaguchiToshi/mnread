@@ -11,8 +11,11 @@ import { describe, expect, it } from "vitest";
 import {
   collisionCost,
   fallbackMrsLabelPlacement,
+  placeCurveLabels,
+  cpsBottomBaseline,
   placeMrsLabel,
   type Box,
+  type CurveLabelsInput,
   type LabelSize,
   type MrsLabelInput,
   type MrsLabelPlacement,
@@ -196,5 +199,142 @@ describe("できるだけ（線から引き離してまでは避けない）", (
     const p = placeMrsLabel({ ...tight, points }, SIZE);
     expect(collisionCost(boxOf(p), { ...tight, points })).toBe(0);
     expect(boxOf(p).y1).toBeGreaterThan(tight.lineY + 1.5 * HEIGHT);
+  });
+});
+
+/*
+ * CPS の札と組にして置く（#6）。CPS は横軸の値なので、札はふだん線の下端
+ * （横軸のすぐ上）に置く。そこが点で塞がるか、MRS の札とぶつかるときだけ
+ * 上端へ移す。
+ */
+describe("CPS の札との組み合わせ", () => {
+  const CPS_SIZE: LabelSize = { width: 100, ascent: 11, descent: 3 };
+
+  function curveInput(overrides: Partial<CurveLabelsInput> = {}): CurveLabelsInput {
+    const { cpsLabel: _unused, ...rest } = base({ cpsX: 400 });
+    return { ...rest, cpsLabelX: 396, cpsLabelAnchor: "end", ...overrides };
+  }
+
+  function cpsBoxAt(input: CurveLabelsInput, y: number): Box {
+    const x1 = input.cpsLabelAnchor === "end" ? input.cpsLabelX - CPS_SIZE.width : input.cpsLabelX;
+    return { x1, y1: y - CPS_SIZE.ascent, x2: x1 + CPS_SIZE.width, y2: y + CPS_SIZE.descent };
+  }
+
+  function overlaps(a: Box, b: Box): boolean {
+    return a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+  }
+
+  it("寸法が無ければ CPS の札は下端、MRS の札は既定の位置", () => {
+    const input = curveInput();
+    const placed = placeCurveLabels(input, { mrs: null, cps: null });
+    expect(placed.cpsAtBottom).toBe(true);
+    expect(placed.cpsY).toBe(cpsBottomBaseline(PLOT.y2, null));
+    expect(placed.cpsY).toBeGreaterThan(PLOT.y2 - 12);
+    expect(placed.cpsY).toBeLessThan(PLOT.y2);
+    expect(placed.mrs).toEqual(fallbackMrsLabelPlacement(input));
+  });
+
+  it("下端の基線は、測った札の下がりの分だけ横軸から離す", () => {
+    expect(cpsBottomBaseline(PLOT.y2, CPS_SIZE)).toBe(PLOT.y2 - 6 - CPS_SIZE.descent);
+    expect(cpsBottomBaseline(PLOT.y2, { ...CPS_SIZE, descent: 8 })).toBe(PLOT.y2 - 6 - 8);
+  });
+
+  it("ぶつからなければ CPS の札は下端（横軸の側）", () => {
+    const placed = placeCurveLabels(curveInput(), { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.cpsAtBottom).toBe(true);
+    expect(placed.cpsY).toBe(cpsBottomBaseline(PLOT.y2, CPS_SIZE));
+  });
+
+  it("下端の CPS の札が点にかかるなら、空いている上端へ移す", () => {
+    // プラトーが数 cpm しかなく、点が横軸のすぐ上に並ぶ
+    const input = curveInput({ points: [{ x: 350, y: PLOT.y2 - 8, r: 7 }] });
+    const placed = placeCurveLabels(input, { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.cpsAtBottom).toBe(false);
+    expect(placed.cpsY).toBe(PLOT.y1 + 12);
+  });
+
+  it("MRS の札が CPS の札とぶつかるなら、CPS の札を反対の端へ移す", () => {
+    // 図の下の方にある MRS の線。プラトーは右端に寄って札より狭い。線の下に
+    // 出すと CPS の札（線の左・下端）に、線の上に出すと立ち上がりの折れ線に
+    // かかる。左端から右へ伸ばすと描画域の右を越える
+    const input = curveInput({
+      lineY: PLOT.y2 - 30,
+      spanX1: 560,
+      spanX2: 600,
+      cpsX: 560,
+      cpsLabelX: 556,
+      points: [560, 580, 600].map((x) => ({ x, y: PLOT.y2 - 30, r: 7 })),
+      segments: [{ x1: 490, y1: PLOT.y2 - 120, x2: 560, y2: PLOT.y2 - 30 }],
+    });
+    const placed = placeCurveLabels(input, { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.cpsAtBottom).toBe(false);
+    expect(placed.cpsY).toBe(PLOT.y1 + 12);
+
+    const mrsBox = boxOf(placed.mrs);
+    expect(overlaps(mrsBox, cpsBoxAt(input, placed.cpsY))).toBe(false);
+    expect(collisionCost(mrsBox, { ...input, cpsLabel: cpsBoxAt(input, placed.cpsY) })).toBe(
+      1, // 区間が札より狭いので CPS の線はまたぐ
+    );
+  });
+
+  it("原典の測定例の形（狭いプラトーが図の上端近く）でも、CPS の札は下端で重ならない", () => {
+    // MRS の線が図の上端近くにあり、プラトーは右端に寄って札より狭い。CPS の
+    // 札を上端に置くと、MRS の札は線の上で CPS の札に、線の下で立ち上がりの
+    // 折れ線にかかる（#6 の実装時、上端を既定にしていたころに起きた形）
+    const input = curveInput({
+      lineY: PLOT.y1 + 30,
+      spanX1: 560,
+      spanX2: 600,
+      cpsX: 560,
+      cpsLabelX: 556,
+      points: [560, 580, 600].map((x) => ({ x, y: PLOT.y1 + 30, r: 7 })),
+      segments: [{ x1: 490, y1: PLOT.y1 + 120, x2: 560, y2: PLOT.y1 + 30 }],
+    });
+    const placed = placeCurveLabels(input, { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.cpsAtBottom).toBe(true);
+    expect(placed.cpsY).toBeGreaterThan(PLOT.y2 - 20);
+    expect(placed.cpsY + CPS_SIZE.descent).toBeLessThanOrEqual(PLOT.y2);
+
+    const mrsBox = boxOf(placed.mrs);
+    expect(overlaps(mrsBox, cpsBoxAt(input, placed.cpsY))).toBe(false);
+    expect(collisionCost(mrsBox, { ...input, cpsLabel: cpsBoxAt(input, placed.cpsY) })).toBe(
+      1, // 区間が札より狭いので CPS の線はまたぐ
+    );
+  });
+
+  it("MRS の札がわずかに線から離れて済むなら、CPS の札は下端のまま", () => {
+    // MRS の線が図の下の方にあり、線のすぐ上に点がある。MRS の札を線の下に
+    // 出すと下端の CPS の札にかかるので、点を少し避けて線の上に出す。CPS の札を
+    // 上端へ移せば MRS の札は線の下に寄り添えるが、その得は札1枚分に満たない
+    const input = curveInput({
+      lineY: 280,
+      spanX1: 400,
+      spanX2: 460,
+      cpsX: 400,
+      cpsLabelX: 404,
+      cpsLabelAnchor: "start",
+      points: [{ x: 430, y: 272, r: 7 }],
+    });
+    const placed = placeCurveLabels(input, { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.cpsAtBottom).toBe(true);
+    expect(boxOf(placed.mrs).y2).toBeLessThan(input.lineY);
+    expect(overlaps(boxOf(placed.mrs), cpsBoxAt(input, placed.cpsY))).toBe(false);
+  });
+
+  it("上端も塞がっていれば、下端を選ぶ（同じ重さなら横軸の側）", () => {
+    const input = curveInput({
+      points: [
+        { x: 350, y: PLOT.y1 + 8, r: 7 },
+        { x: 350, y: PLOT.y2 - 8, r: 7 },
+      ],
+    });
+    const placed = placeCurveLabels(input, { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.cpsAtBottom).toBe(true);
+  });
+
+  it("CPS の線が無ければ CPS の札の寸法は使わない", () => {
+    const input = curveInput({ cpsX: null });
+    const placed = placeCurveLabels(input, { mrs: SIZE, cps: CPS_SIZE });
+    expect(placed.mrs).toEqual(placeMrsLabel({ ...input, cpsLabel: null }, SIZE));
   });
 });

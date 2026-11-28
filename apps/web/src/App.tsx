@@ -143,13 +143,17 @@ export function App(): JSX.Element {
     if (!view.outcome.ok) return null;
     const result = view.outcome.result;
     const selected = result.cps.find((e) => e.method === result.selection.cpsMethod);
+    // 曲線の MRS は算術平均（標準値）。患者向けの紙もこれだけを出す（ADR-0019）
+    const arithmeticMrs = result.mrs.find((m) => m.method === "arithmetic");
     return {
       plateauRows: view.selectedPlateauRows,
       manual: view.manualPlateauRows !== null,
       cpsMethodLabel: CPS_METHOD_SHORT[result.selection.cpsMethod],
       cpsCorrectedLogMAR:
         selected?.estimable === true ? selected.cpsCorrectedLogMAR : null,
-      mrsCpm: result.mrs.find((m) => m.method === "arithmetic")?.valueCpm ?? null,
+      mrsCpm: arithmeticMrs?.valueCpm ?? null,
+      mrsSdCpm: arithmeticMrs?.sdCpm ?? null,
+      mrsN: arithmeticMrs?.n ?? 0,
       excludedRows: draft.judgement.excludedRowIndices,
     };
   }, [view, draft.judgement.excludedRowIndices]);
