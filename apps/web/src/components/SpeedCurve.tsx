@@ -40,6 +40,7 @@ import type { RowView } from "../session/derive.js";
 import { cpsBottomBaseline, placeCurveLabels, type LabelSize } from "./labelPlacement.js";
 
 const WIDTH = 640;
+/** 既定の高さ。レポートは紙面の都合で低くできる（`viewHeight`） */
 const HEIGHT = 400;
 /*
  * 左余白は縦軸の目盛（最大 "1000"）と軸名を並べて置ける幅。A4 レポートでは図が
@@ -49,7 +50,6 @@ const HEIGHT = 400;
 const MARGIN = { top: 16, right: 24, bottom: 48, left: 70 } as const;
 
 const PLOT_WIDTH = WIDTH - MARGIN.left - MARGIN.right;
-const PLOT_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom;
 
 /** 0 cpm の帯の高さと、対数領域から切り離す隙間。 */
 const ZERO_ROW_HEIGHT = 22;
@@ -103,6 +103,13 @@ export interface SpeedCurveProps {
   readonly focusedRowIndex: number | null;
   readonly overlay?: CurveOverlay | null;
   readonly interaction?: CurveInteraction | null;
+  /**
+   * 図の高さ（viewBox の単位）。省略時は 400。
+   *
+   * 幅は変えずに縦軸を縮める。A4 レポートは、判読ゾーンの表が2距離併記で
+   * 伸びる紙面で1枚に収めるために低くする（#5）。字の大きさは変わらない。
+   */
+  readonly viewHeight?: number;
 }
 
 interface PlottedRow {
@@ -134,7 +141,9 @@ export function SpeedCurve({
   focusedRowIndex,
   overlay = null,
   interaction = null,
+  viewHeight = HEIGHT,
 }: SpeedCurveProps): JSX.Element {
+  const plotHeight = viewHeight - MARGIN.top - MARGIN.bottom;
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -176,8 +185,8 @@ export function SpeedCurve({
     speeds.length === 0 ? 0 : Math.min(0, Math.floor(Math.log10(Math.min(...speeds))));
 
   const logTop = MARGIN.top;
-  const logBottom = MARGIN.top + PLOT_HEIGHT - ZERO_ROW_HEIGHT - AXIS_BREAK_GAP;
-  const zeroY = MARGIN.top + PLOT_HEIGHT - ZERO_ROW_HEIGHT / 2;
+  const logBottom = MARGIN.top + plotHeight - ZERO_ROW_HEIGHT - AXIS_BREAK_GAP;
+  const zeroY = MARGIN.top + plotHeight - ZERO_ROW_HEIGHT / 2;
 
   const toY = (cpm: number): number => {
     if (cpm <= 0) return zeroY;
@@ -391,7 +400,7 @@ export function SpeedCurve({
     <figure className="curve">
       <svg
         ref={svgRef}
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${WIDTH} ${viewHeight}`}
         role="img"
         aria-label="読書速度曲線"
         data-testid="speed-curve"
@@ -501,7 +510,7 @@ export function SpeedCurve({
             key={tick.chart}
             className="tick"
             x={toX(tick.logMAR)}
-            y={MARGIN.top + PLOT_HEIGHT + 18}
+            y={MARGIN.top + plotHeight + 18}
             textAnchor="middle"
           >
             {formatLogMAR(tick.logMAR)}
@@ -660,14 +669,14 @@ export function SpeedCurve({
         <text
           className="axis-label"
           x={MARGIN.left + PLOT_WIDTH / 2}
-          y={HEIGHT - 8}
+          y={viewHeight - 8}
           textAnchor="middle"
         >
           文字サイズ（距離補正後 logMAR、右ほど大きい）
         </text>
         <text
           className="axis-label"
-          transform={`translate(13 ${MARGIN.top + PLOT_HEIGHT / 2}) rotate(-90)`}
+          transform={`translate(13 ${MARGIN.top + plotHeight / 2}) rotate(-90)`}
           textAnchor="middle"
         >
           読書速度（cpm）

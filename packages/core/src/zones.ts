@@ -12,13 +12,27 @@
  */
 
 import { isNonStandardDistance, pointSizeAtDistance } from "./convert.js";
+import type { CurvePoint } from "./curve.js";
 import type {
   CpsEstimate,
   ReadingAcuityResult,
   ReadingZone,
   ReadingZoneId,
   ReadingZoneSet,
+  ZoneSpeedRange,
 } from "./types.js";
+
+/**
+ * 帯ごとの読む速さ（SPEC §5.8）を取るための点。
+ *
+ * `plateau` は主値の CPS を決めたプラトー P（MRS と同じ点の集合）。
+ * `excludedItemIndices` は検者が外れ値として除外した点で、努力の帯の範囲に入れない。
+ */
+export interface ZoneSpeedSource {
+  readonly curve: readonly CurvePoint[];
+  readonly plateau: readonly CurvePoint[];
+  readonly excludedItemIndices: readonly number[];
+}
 
 /**
  * 判読ゾーンを求める。
@@ -32,12 +46,16 @@ import type {
  *
  * 各境界のポイントは**測定距離と標準距離の両方**を返す（SPEC §5.8）。ポイントは
  * 物理量であり、読む距離を決めなければ大きさが決まらない。
+ *
+ * 各帯には実測した読む速さの範囲を添える（SPEC §5.8「帯ごとの読む速さ」）。
+ * 平均などの要約ではなく、実測の最小〜最大である。
  */
 export function readingZones(
   readingAcuity: ReadingAcuityResult | null,
   cps: CpsEstimate | null,
   targetDistanceCm: number,
   standardDistanceCm: number,
+  speeds: ZoneSpeedSource,
 ): ReadingZoneSet | null {
   if (readingAcuity === null) return null;
   if (cps === null || !cps.estimable || cps.cpsCorrectedLogMAR === null) return null;
@@ -49,26 +67,42 @@ export function readingZones(
   const toPoint = (logMAR: number | null, distanceCm: number): number | null =>
     logMAR === null ? null : pointSizeAtDistance(logMAR, distanceCm);
 
+  const excluded = new Set(speeds.excludedItemIndices);
+  // 努力の帯：RA ≦ L < CPS。境界の比較は classifyZone と同じ向きにする
+  const effortfulPoints = speeds.curve.filter(
+    (p) =>
+      !excluded.has(p.itemIndex) &&
+      p.correctedLogMAR >= ra &&
+      p.correctedLogMAR < cpsLogMAR,
+  );
+
   const zone = (
     id: ReadingZoneId,
     min: number | null,
     max: number | null,
-  ): ReadingZone => ({
-    id,
-    minCorrectedLogMAR: min,
-    maxCorrectedLogMAR: max,
-    minPoint: toPoint(min, targetDistanceCm),
-    maxPoint: toPoint(max, targetDistanceCm),
-    minPointAtStandard: toPoint(min, standardDistanceCm),
-    maxPointAtStandard: toPoint(max, standardDistanceCm),
-    empty: min !== null && max !== null && min >= max,
-  });
+    points: readonly CurvePoint[],
+  ): ReadingZone => {
+    const empty = min !== null && max !== null && min >= max;
+    return {
+      id,
+      minCorrectedLogMAR: min,
+      maxCorrectedLogMAR: max,
+      minPoint: toPoint(min, targetDistanceCm),
+      maxPoint: toPoint(max, targetDistanceCm),
+      minPointAtStandard: toPoint(min, standardDistanceCm),
+      maxPointAtStandard: toPoint(max, standardDistanceCm),
+      empty,
+      // 空の帯（RA > CPS）には [RA, CPS) を満たす点がそもそも無いので、null になる
+      speedRange: speedRangeOf(points),
+    };
+  };
 
   return {
     zones: [
-      zone("unreadable", null, ra),
-      zone("effortful", ra, cpsLogMAR),
-      zone("comfortable", cpsLogMAR, null),
+      // 不可の帯は読めない帯として示す。RA 直下で測った速度は持ち込まない
+      zone("unreadable", null, ra, []),
+      zone("effortful", ra, cpsLogMAR, effortfulPoints),
+      zone("comfortable", cpsLogMAR, null, speeds.plateau),
     ],
     cpsMethod: cps.method,
     cpsCorrectedLogMAR: cpsLogMAR,
@@ -79,6 +113,18 @@ export function readingZones(
     standardDistanceCm,
     nonStandardDistance: isNonStandardDistance(targetDistanceCm, standardDistanceCm),
   };
+}
+
+/** 点の速度の最小〜最大。点がなければ null（範囲がないことを数値で表さない） */
+function speedRangeOf(points: readonly CurvePoint[]): ZoneSpeedRange | null {
+  if (points.length === 0) return null;
+  let minCpm = Number.POSITIVE_INFINITY;
+  let maxCpm = Number.NEGATIVE_INFINITY;
+  for (const p of points) {
+    if (p.speedCpm < minCpm) minCpm = p.speedCpm;
+    if (p.speedCpm > maxCpm) maxCpm = p.speedCpm;
+  }
+  return { minCpm, maxCpm, pointCount: points.length };
 }
 
 /**
