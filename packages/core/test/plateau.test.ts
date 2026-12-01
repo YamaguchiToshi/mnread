@@ -454,7 +454,7 @@ describe("analyze() 全体", () => {
       exp.mrsArithmetic,
       9,
     );
-    expect(r.specVersion).toBe("0.6.6");
+    expect(r.specVersion).toBe("0.6.7");
     expect(r.algorithmVersion).toBe("0.5.0");
   });
 
