@@ -499,8 +499,8 @@ describe("analyze() 全体", () => {
       exp.mrsArithmetic,
       9,
     );
-    expect(r.specVersion).toBe("0.7.0");
-    expect(r.algorithmVersion).toBe("0.6.0");
+    expect(r.specVersion).toBe("0.8.0");
+    expect(r.algorithmVersion).toBe("0.7.0");
   });
 
   it("検者の目視判定があればそちらが主値になる", () => {

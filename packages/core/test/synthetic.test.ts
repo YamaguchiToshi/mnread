@@ -139,14 +139,30 @@ describe.each(CONFIGS)("誤った CPS を無警告で出さない（最重要）
 });
 
 describe("出荷構成そのもの（SPEC §5.5.1 / OPEN-9）", () => {
-  it("既定の有効算出法は目視・SDev・expdecay_90 の3つ", () => {
+  it("既定の有効算出法は目視・SDev・expdecay_90・MNJA 互換の4つ", () => {
     // `expdecay_90` は参考値としてだけでなく CPS_METHOD_DISAGREEMENT の比較相手
     // として要る。ここを縮めると上の「silent-wrong ゼロ（出荷既定）」が落ちる。
+    // `mansfield_window_1996` は表示のため（ADR-0023）。比較対象には入らない。
     expect([...DEFAULT_ENABLED_CPS_METHODS]).toEqual([
       "manual_visual_2002",
       "plateau_sdev_v1",
       "expdecay_90",
+      "mansfield_window_1996",
     ]);
+  });
+
+  it("MNJA 互換を有効にしても、レビュー要求は1本も変わらない（ADR-0023）", () => {
+    // 表示のために加えた算出法がレビューの挙動を動かしていないことの確認。
+    // 比較対象（SPEC §7）に入れていないので、変わらないのが設計どおり。
+    const without = DEFAULT_ENABLED_CPS_METHODS.filter((m) => m !== "mansfield_window_1996");
+    for (const family of SYNTHETIC_FAMILIES) {
+      for (const c of generateFamily(family, CURVES_PER_FAMILY)) {
+        const a = run(c, DEFAULT_ENABLED_CPS_METHODS)!;
+        const b = run(c, without)!;
+        expect(a.qualityFlags, `${family}/${c.seed}`).toEqual(b.qualityFlags);
+        expect(a.selection.cpsMethod).toBe(b.selection.cpsMethod);
+      }
+    }
   });
 
   it("既定を渡さない analyze() が既定構成で走る", () => {

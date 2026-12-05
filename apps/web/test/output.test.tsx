@@ -74,6 +74,12 @@ describe("電子カルテ用テキスト", () => {
     expect(text).toContain("検者の目視判定が未実施のため、自動値を暫定の主値としている");
   });
 
+  it("MNJA 互換の窓探索を参考値として併記する（ADR-0023）", () => {
+    expect(text).toContain("    窓探索（Mansfield 1996・MNJA 互換、参考）: 1.40 logMAR");
+    // 主値の行には出ない
+    expect(text).toContain("1.40 logMAR ＝ SDev法 v1（自動）");
+  });
+
   it("MRS を4方式とも出し、標準は幾何平均（ADR-0005、ADR-0022）", () => {
     expect(text).toContain(
       "プラトー内の幾何平均（標準。MNJA・公式アプリと同じ）: 412 cpm（n=3、ばらつき ±5.4%）",
@@ -98,7 +104,7 @@ describe("電子カルテ用テキスト", () => {
   });
 
   it("仕様版とアルゴリズム版を必ず添える（SPEC §10）", () => {
-    expect(text).toContain("仕様 0.7.0 / アルゴリズム 0.6.0");
+    expect(text).toContain("仕様 0.8.0 / アルゴリズム 0.7.0");
   });
 
   it("上書きした判定は理由つきで残る（SPEC §8.4）", () => {
@@ -180,7 +186,7 @@ describe("生データ書き出し", () => {
       specVersion: string;
       result: AnalysisResult;
     };
-    expect(parsed.specVersion).toBe("0.7.0");
+    expect(parsed.specVersion).toBe("0.8.0");
     // 表示は 1.10 だが、書き出しは倍精度のまま出る（ADR-0003）
     expect(parsed.result.readingAcuity!.raCorrectedLogMAR).toBeCloseTo(
       1.0976966623306477,
@@ -444,7 +450,7 @@ describe("A4 患者・支援者向けレポート", () => {
     expect(report).toHaveTextContent("参考値");
     expect(report).toHaveTextContent("診断ではありません");
     expect(report).toHaveTextContent("書体（フォント）によって");
-    expect(report).toHaveTextContent("アルゴリズム 0.6.0");
+    expect(report).toHaveTextContent("アルゴリズム 0.7.0");
   });
 
   it("曲線をレポートに含める（印刷でベクタのまま出す）", async () => {

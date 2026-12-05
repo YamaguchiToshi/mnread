@@ -91,6 +91,10 @@ describe("プラトー点の選択（ADR-0012）", () => {
     expect(screen.getByTestId("judgement-state")).toHaveAttribute("data-judged", "true");
     expect(cpsEstimate("manual_visual_2002")).toHaveTextContent("1.40 logMAR");
     expect(cpsEstimate("manual_visual_2002")).toHaveTextContent("主値");
+    // MNJA 互換の窓探索は参考値として並ぶ（ADR-0023）。主値にはならない
+    expect(cpsEstimate("mansfield_window_1996")).toHaveTextContent("1.40 logMAR");
+    expect(cpsEstimate("mansfield_window_1996")).toHaveTextContent("MNJA 互換");
+    expect(cpsEstimate("mansfield_window_1996")).not.toHaveTextContent("主値");
     // 自動値と同じプラトーを指しているので上書きではない
     expect(screen.getByTestId("override-state")).toHaveAttribute("data-overrides", "false");
     expect(screen.getByTestId("cps-line")).toHaveAttribute("data-manual", "true");

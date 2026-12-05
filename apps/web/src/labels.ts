@@ -21,6 +21,7 @@ export const CPS_METHOD_LABEL: Readonly<Record<CpsMethodId, string>> = {
   expdecay_80: "指数減衰フィット 80%",
   expdecay_90: "指数減衰フィット 90%",
   expdecay_95: "指数減衰フィット 95%",
+  mansfield_window_1996: "窓探索（Mansfield 1996・MNJA 互換、参考）",
 };
 
 /** グラフの凡例など、幅の限られる場所で使う短縮形。 */
@@ -30,6 +31,7 @@ export const CPS_METHOD_SHORT: Readonly<Record<CpsMethodId, string>> = {
   expdecay_80: "フィット80%",
   expdecay_90: "フィット90%",
   expdecay_95: "フィット95%",
+  mansfield_window_1996: "MNJA互換",
 };
 
 /**

@@ -99,11 +99,17 @@ export const ACCESSIBILITY_RANGE_CHART_LOGMAR = {
  *
  * `expdecay_80` / `_95` を入れないのは、§7 の比較対象が `expdecay_90` のみで、
  * 追加してもレビュー発火が1件も変わらないため。
+ *
+ * `mansfield_window_1996`（MNJA と同じ規則）は、レビューのためではなく**表示のため**に
+ * 入れる（ADR-0023）。過去の MNJA の記録と突き合わせられるようにするためである。
+ * §7 の比較対象には加えないので、レビュー発火は変わらない（加えても合成600本で
+ * 1本も変わらないことを確かめてある。docs/official-ipad-app.md §5.3）。
  */
 export const DEFAULT_ENABLED_CPS_METHODS = [
   "manual_visual_2002",
   "plateau_sdev_v1",
   "expdecay_90",
+  "mansfield_window_1996",
 ] as const satisfies readonly CpsMethodId[];
 
 export const DEFAULT_ANALYSIS_OPTIONS: AnalysisOptions = {

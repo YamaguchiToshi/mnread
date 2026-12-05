@@ -11,10 +11,10 @@
  */
 
 /** SPEC.md の版。解析結果に必ず含める。 */
-export const SPEC_VERSION = "0.7.0";
+export const SPEC_VERSION = "0.8.0";
 
 /** 算出結果が変わりうる変更で必ず上げる（SPEC §10）。 */
-export const ALGORITHM_VERSION = "0.6.0";
+export const ALGORITHM_VERSION = "0.7.0";
 
 /* ============================================================
    チャート種別
@@ -228,7 +228,12 @@ export type CpsMethodId =
   /** 指数減衰フィットの MRS 80/90/95% 到達サイズ */
   | "expdecay_80"
   | "expdecay_90"
-  | "expdecay_95";
+  | "expdecay_95"
+  /**
+   * Mansfield ほか 1996 付録の窓探索。旧公式解析ツール MNJA と同じ規則（照合済み）。
+   * 過去の記録との突き合わせのための参考値（ADR-0023）
+   */
+  | "mansfield_window_1996";
 
 /** 曲線フィットの品質情報（SPEC §5.5.4）。 */
 export interface FitDiagnostics {
