@@ -38,7 +38,7 @@ const OVERLAY: CurveOverlay = {
   cpsMethodLabel: "目視",
   cpsCorrectedLogMAR: 1.0,
   mrsCpm: 251.25,
-  mrsSdCpm: 8.77,
+  mrsSpreadPercent: 3.4,
   mrsN: 4,
   excludedRows: [],
 };
@@ -168,39 +168,39 @@ describe("MRS の札の位置", () => {
 });
 
 /*
- * SD の添え方（SPEC §8.3、ADR-0019、#6）。
- * 札の MRS は算術平均で、SD は同じプラトー点の標本SD（どちらも core の返り値）。
- * n < 3 では SD を出さない。
+ * ばらつきの添え方（SPEC §8.3、ADR-0019、ADR-0022、#6）。
+ * 札の MRS は幾何平均で、ばらつきは同じプラトー点の相対的なばらつき（%）。
+ * どちらも core の返り値。n < 3 ではばらつきを出さない。
  */
-describe("MRS の札の SD", () => {
+describe("MRS の札のばらつき", () => {
   function label(): string {
     return screen.getByTestId("mrs-label").textContent ?? "";
   }
 
-  it("n ≥ 3 なら「MRS 平均 ± SD cpm」と書く", () => {
+  it("n ≥ 3 なら「MRS 平均 cpm（±ばらつき%）」と書く", () => {
     render(<SpeedCurve rows={rows()} focusedRowIndex={null} overlay={OVERLAY} />);
-    expect(label()).toBe("MRS 251 ± 9 cpm");
-    expect(screen.getByTestId("mrs-line")).toHaveAttribute("data-sd", "8.77");
+    expect(label()).toBe("MRS 251 cpm（±3%）");
+    expect(screen.getByTestId("mrs-line")).toHaveAttribute("data-spread", "3.4");
   });
 
-  it("n = 2 なら SD があっても出さない（2点の差そのものであり不安定）", () => {
+  it("n = 2 ならばらつきがあっても出さない（2点の差そのものであり不安定）", () => {
     render(
       <SpeedCurve
         rows={rows()}
         focusedRowIndex={null}
-        overlay={{ ...OVERLAY, plateauRows: [0, 1], mrsCpm: 255.5, mrsSdCpm: 7.78, mrsN: 2 }}
+        overlay={{ ...OVERLAY, plateauRows: [0, 1], mrsCpm: 255.5, mrsSpreadPercent: 3.1, mrsN: 2 }}
       />,
     );
     expect(label()).toBe("MRS 256 cpm");
-    expect(screen.getByTestId("mrs-line")).not.toHaveAttribute("data-sd");
+    expect(screen.getByTestId("mrs-line")).not.toHaveAttribute("data-spread");
   });
 
-  it("n = 1（SD が定義されない）なら出さない", () => {
+  it("n = 1（ばらつきが定義されない）なら出さない", () => {
     render(
       <SpeedCurve
         rows={rows()}
         focusedRowIndex={null}
-        overlay={{ ...OVERLAY, plateauRows: [0], mrsCpm: 250, mrsSdCpm: null, mrsN: 1 }}
+        overlay={{ ...OVERLAY, plateauRows: [0], mrsCpm: 250, mrsSpreadPercent: null, mrsN: 1 }}
       />,
     );
     expect(label()).toBe("MRS 250 cpm");
@@ -212,15 +212,15 @@ describe("MRS の札の SD", () => {
     );
     const caption = () => document.querySelector("figcaption")!.textContent ?? "";
     expect(caption()).toContain("MRS（最大読書速度）は、その範囲の読む速さの平均");
-    expect(caption()).toContain("「±」のあとの数はばらつき（標準偏差）");
+    expect(caption()).toContain("「±」のあとの数はばらつき（割合）");
     unmount();
 
-    // SD を出さないときは「±」の説明もしない
+    // ばらつきを出さないときは「±」の説明もしない
     render(
       <SpeedCurve
         rows={rows()}
         focusedRowIndex={null}
-        overlay={{ ...OVERLAY, mrsSdCpm: 7.78, mrsN: 2 }}
+        overlay={{ ...OVERLAY, mrsSpreadPercent: 3.1, mrsN: 2 }}
       />,
     );
     expect(caption()).toContain("MRS（最大読書速度）は、その範囲の読む速さの平均です。");
@@ -242,8 +242,8 @@ describe("CPS の札の位置（#6）", () => {
           ...OVERLAY,
           plateauRows: [0, 1, 2],
           cpsCorrectedLogMAR: 1.1,
-          mrsCpm: 412.04,
-          mrsSdCpm: 22.07,
+          mrsCpm: 411.65,
+          mrsSpreadPercent: 5.44,
           mrsN: 3,
         }}
       />,
@@ -290,7 +290,7 @@ describe("CPS の札の位置（#6）", () => {
       <SpeedCurve
         rows={rows()}
         focusedRowIndex={null}
-        overlay={{ ...OVERLAY, mrsCpm: null, mrsSdCpm: null, mrsN: 0 }}
+        overlay={{ ...OVERLAY, mrsCpm: null, mrsSpreadPercent: null, mrsN: 0 }}
       />,
     );
     expect(document.querySelector(".overlay-label-mrs")).toBeNull();
@@ -311,7 +311,7 @@ describe("CPS の札の位置（#6）", () => {
           plateauRows: [0, 1, 2],
           cpsCorrectedLogMAR: 1.1,
           mrsCpm: 1.5,
-          mrsSdCpm: 0.1,
+          mrsSpreadPercent: 6.9,
           mrsN: 3,
         }}
       />,

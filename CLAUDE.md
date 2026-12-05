@@ -12,9 +12,15 @@ Fully client-side and offline-capable. **No patient data leaves the browser, and
 
 Read these before changing anything that affects a computed value:
 
-- **`references/`** — the literature, as PDFs. Its first section holds the primary sources: the official 2002 Oda manual (`MNREAD-J-JkMan020518.pdf`) and the Oda lab Q&A (`odalab web resource center.pdf`). **These two are the final authority on every formula.** Anything else in the directory is reference material and settles nothing about a formula (see `references/README.md`). Reading them requires poppler (`brew install poppler`); the Read tool renders pages visually, which is necessary because the formulae, tables, and the worked-example scoresheet are laid out graphically.
+- **`references/`** — the literature, as PDFs. Its first section holds the primary sources: the official 2002 Oda manual (`MNREAD-J-JkMan020518.pdf`) and the Oda lab Q&A (`odalab web resource center.pdf`). **These two are the final authority on every formula.** Next comes MNJA (`references/mnja1.swf`, git-ignored). It is the Oda lab's former official analysis tool (Mansfield & Oda 1998) and is how most 2000s Japanese MNREAD-J data was analysed.
+- MNJA is the "implementation of the primary sources" (SPEC §1.1 rank 3, ADR-0001 addendum).
+- Where the manual is silent (which mean, how CPS is found), MNJA is the first reading to consult. Where MNJA contradicts the manual (RA, SPEC §5.3.5), the manual wins.
+- MNJA is consulted locally, only as a cross-check for algorithms built from the papers, the manual and open-source code. Findings are in `docs/official-ipad-app.md`.
+- Never commit MNJA itself or anything derived from its code.
+
+Anything else in the directory is reference material and settles nothing about a formula (see `references/README.md`). Reading them requires poppler (`brew install poppler`); the Read tool renders pages visually, which is necessary because the formulae, tables, and the worked-example scoresheet are laid out graphically.
 - **`SPEC.md`** — the single source of truth for the implementation: formulae, item states, validation rules, output schema, rounding policy. Carries `SPEC_VERSION`. Every formula cites its manual/Q&A locator. **If the implementation disagrees with SPEC.md, SPEC.md is right** — change it first, deliberately, then the code. If SPEC.md disagrees with `references/`, the primary source is right.
-- **`docs/adr/`** — 20 decisions with their reasoning (ADR-0009 is superseded by ADR-0011; 0020 is reserved for the iPad-target decision, #12). Consult these before "fixing" something that looks wrong; several apparent oddities are deliberate.
+- **`docs/adr/`** — 21 decisions with their reasoning (ADR-0009 is superseded by ADR-0011; ADR-0022 amends ADR-0005 and ADR-0019; 0020 is reserved for the iPad-target decision, #12). Consult these before "fixing" something that looks wrong; several apparent oddities are deliberate.
 - **`PLAN.md`** — phased implementation and verification plan.
 - `README.md` — the human entry point: what the tool is, what has been built, how it is verified, what remains. **Not a source of truth** — it summarises and links. It quotes a few figures (test counts, the synthetic 498/527/0, the fixture tolerances); if you change something that moves them, move them there too.
 - `deep-research-report-1.md` / `-2.md` — secondary research summaries (Japanese: computation; English: validation). Useful for the automated-CPS literature, which the primary sources don't cover. **Do not resolve a formula question from these** — go to `references/`. Their `citeturnNNviewN` markers are research-tool artifacts.
@@ -71,7 +77,15 @@ These come from the ADRs. Each one was a real defect in the earlier prototype.
 - **The published build's one external request is the analytics beacon, and the CSP hole exists only where the beacon does** (ADR-0017). `index.html` stays at `connect-src 'none'`; `apps/web/vite/web-analytics.ts` opens exactly two Cloudflare hosts at build time, and only when `VITE_CF_BEACON_TOKEN` is set. The on-screen "外部への通信" wording in `UsageNotes.tsx` is driven by the same variable — if you change one, the other must move with it, or the app tells clinicians something false about the build they are looking at. Do not widen the hole for anything else; nothing patient-derived may ride on it.
 - **Never apply the distance correction to cpm.** It applies to RA, CPS, and the curve's x-axis only.
 - **Never carry an English MNREAD constant into a Japanese mode** (ADR-0001). Not 10 words, not 40 cm, not the 200 wpm ACC divisor.
-- **MRS emits three values, not one** (ADR-0005). The manual's text and its worked example disagree; the code must not silently pick a side. **This applies to the UI too** — showing only `primaryMrs()` picks the side that `core` deliberately refused to pick. On the manual's worked example the methods split 412 / 411 / 411 cpm, and the manual's own stated value is the 411. The one recorded exception is the patient sheet and the curve label, which show the arithmetic MRS with its SD (ADR-0019): SD is the spread of the same speeds, so 「MRS ± SD」 only reads as mean ± spread for the arithmetic mean. The judgement panel and the export still carry all three.
+- **MRS: the standard is the geometric mean, and all four methods are still emitted** (ADR-0005, ADR-0022). The manual says only 「平均値」 and never names a kind of mean.
+  - MNJA (rank 3) and the official iPad app both use the geometric mean. So does the 1996 Mansfield appendix. That is why the geometric mean is the standard (`primaryMrs()`, `selection.mrsMethod = "geometric"`).
+  - Arithmetic, pooled and legacy mean-time are still computed and shown. **This applies to the UI too**: the judgement panel, EMR text and export carry all four, with the standard named.
+  - On the manual's worked example: geometric 411.65 (matches MNJA), arithmetic 412.04, mean-time 411.27. The manual's own stated value is the 411 (mean-time, i.e. the harmonic mean when errors are 0).
+  - The patient sheet and the curve label show only the standard, as 「MRS 412 cpm（±5%）」 (ADR-0019 as amended by ADR-0022).
+    - The spread is `spreadPercent` = 100(e^s − 1) % from the SD of ln speeds, the same quantity MNJA printed as 「sd= …%」. A cpm 「± SD」 does not read as mean ± spread around a geometric mean.
+    - The arithmetic method keeps its cpm `sdCpm`.
+    - Don't put a cpm SD next to the geometric mean.
+  - `MRS_METHOD_DISAGREEMENT` deliberately still compares arithmetic vs mean-time (SPEC §5.4). Comparing the geometric mean instead would halve its sensitivity.
 - **The judgment UI takes one input: the plateau point set** (ADR-0012). CPS and MRS are both functions of `P` (`CPS = min logMAR`, `MRS = mean speed`). A control that moves the CPS line independently of `P` lets you emit a CPS and an MRS that point at different plateaus, and nothing downstream can see the contradiction. The CPS drag is kept, but mapped onto "which measured size does the plateau start at" — it snaps and rebuilds `P` as a contiguous run. The MRS line gets no handle.
 - **The JSON export must round-trip.** It carries `input` *and* `manualPlateau` — CPS and MRS are functions of that selection, so an export without it cannot explain its own numbers, and re-analysis has to start from scratch. `apps/web/test/import.test.tsx` pins export → import → export as byte-identical; if you add a field that determines a result, it belongs in the export.
 - **The support margin is not a zone boundary** (ADR-0013). The 3 reading zones split at RA and CPS only. Between CPS and CPS+0.1 the patient really is reading at maximum speed; labelling that band "effortful" makes the handout disagree with the measurement. The margin belongs in the recommended-size range `[pt(CPS), pt(CPS+0.1)]`, in its own box.
@@ -114,7 +128,7 @@ The one caveat worth knowing: the chart's printed M sizes are R10 preferred numb
 
 ## Phase status
 
-**Phases 0–4 are complete.** 613 tests pass (core 387 + web 226).
+**Phases 0–4 are complete.** 623 tests pass (core 392 + web 231).
 
 `packages/core` is finished for clinical purposes: reading speed, distance correction, item states, reading acuity, unit conversions, validation, the plateau / CPS / MRS layer, the accessibility index, reading zones, and `analyze()`. Test detection power was confirmed by mutation testing — breaking a constant or a sign fails between 7 and 67 tests.
 

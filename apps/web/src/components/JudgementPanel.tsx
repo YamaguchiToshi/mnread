@@ -6,7 +6,7 @@
  * 規則:
  *   - 受け取る入力はプラトー点の集合だけ（ADR-0012）。CPS・MRS の欄は設けない
  *   - 値には必ず算出法 ID を添える（ADR-0006）
- *   - MRS は3方式すべてを出す（ADR-0005）
+ *   - MRS は4方式すべてを出す（ADR-0005）。標準は幾何平均（ADR-0022）
  *   - 自動値と異なる判定には理由を残させる。理由がなければ core が
  *     `OVERRIDE_REASON_MISSING` を立て、それがここに表示される
  *   - 外れ値は「削除」ではなく「除外として記録」する
@@ -14,7 +14,7 @@
 
 import type { Dispatch, JSX } from "react";
 
-import { formatCpm, formatLogMAR } from "../format.js";
+import { formatCpm, formatLogMAR, formatMrsSpread } from "../format.js";
 import { CPS_METHOD_LABEL, MRS_METHOD_LABEL, QUALITY_FLAG_LABEL } from "../labels.js";
 import type { SessionView } from "../session/derive.js";
 import type { Action } from "../session/reducer.js";
@@ -135,7 +135,7 @@ export function JudgementPanel({
         ))}
       </ul>
 
-      {/* --- MRS：3方式すべて（ADR-0005） --- */}
+      {/* --- MRS：4方式すべて。標準は幾何平均（ADR-0005、ADR-0022） --- */}
       <h3>最大読書速度 MRS</h3>
       <ul className="method-list" data-testid="judgement-mrs">
         {result.mrs.map((mrs) => (
@@ -145,7 +145,7 @@ export function JudgementPanel({
               {mrs.valueCpm !== null && (
                 <span className="detail">
                   n={mrs.n}
-                  {mrs.sdCpm === null ? "" : `、SD=${formatCpm(mrs.sdCpm)}`}
+                  {formatMrsSpread(mrs)}
                 </span>
               )}
             </span>

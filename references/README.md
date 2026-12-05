@@ -1,8 +1,9 @@
 # 文献
 
-本ディレクトリには本プロジェクトが依拠する文献の PDF を置く。二層ある。
+本ディレクトリには本プロジェクトが依拠する文献の PDF などを置く。三層ある。
 
 - **一次資料（正本）** — MNREAD-J / Jk の規範。SPEC.md の各式はここに帰着する
+- **原典の実装** — 小田研究室の旧公式解析ツール MNJA。原典が書いていない点の読み方を決めるときに最優先で参照する
 - **参考資料** — 英語版 MNREAD についての文献。式の裁定には使わない
 
 **PDF 本体は git で追跡していない**（`.gitignore` の `references/*.pdf`）。再配布の判断を
@@ -18,6 +19,20 @@
 | `odalab web resource center.pdf` | MNREAD-J Q&A（小田浩一・歓喜仁美・川嶋英嗣・田中恵津子、1998-2010） | https://www.cis.twcu.ac.jp/~k-oda/MNREAD-J/MNREADJ-QandA.html （ページを PDF として保存） |
 
 MNREAD-J 公式ページ: https://www.cis.twcu.ac.jp/~k-oda/MNREAD-J/
+
+## 原典の実装 — 旧公式解析ツール MNJA
+
+| ファイル名 | 資料 | 入手先 |
+|---|---|---|
+| `mnja1.swf` | MNJA（MNREAD-J 解析プログラム）。"98/5: first programmed by Stephen Mansfield & Koichi Oda" / "01/5: Flash MX version by Hidetsugu Kawashima"（埋め込みページのコメント）。SHA-256 `b5f1e7aee3166c056e1c36b278ebd455da83022703cec954075f57beea92ee96` | https://www2.aasa.ac.jp/people/hkawash/mnja1/mnja1.swf （MNREAD-J 公式ページの「解析プログラム」からリンク）|
+| `mnja1.html` | 上を埋め込んだページ（使い方の説明つき、Shift_JIS） | https://www2.aasa.ac.jp/people/hkawash/mnja1/mnja1.html |
+
+**SWF と HTML も git で追跡していない**（`.gitignore`）。Flash は現在のブラウザでは動かないが、
+MNJA は、論文・マニュアル・公開コードから組み立てた算出法を確かめるための照合先として、手元でだけ参照する。
+本リポジトリには MNJA のコードもそれを読む道具も置かない。照合の結果は `docs/official-ipad-app.md`。
+
+SPEC §1.1 では順位3（原典の実装）に置く（ADR-0001 追記）。式の権威はマニュアルと Q&A のままで、
+MNJA はマニュアルが書いていない点（平均の種類、CPS の決め方）を読むときに最優先で参照する。
 
 ## 参考資料
 

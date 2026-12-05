@@ -33,12 +33,14 @@ export const CPS_METHOD_SHORT: Readonly<Record<CpsMethodId, string>> = {
 };
 
 /**
- * MRS の3方式。原典の定義本文（§3.3）は算術平均、計算例（§4.4）は平均時間換算で、
- * 両者は一致しない。実装がどちらかを選ばず3つとも出す（ADR-0005）。
- * 測定例では 412 cpm（算術平均）と 411 cpm（平均時間換算）に分かれる。
+ * MRS の4方式。原典の定義本文（§3.3）は平均の種類を指定せず、計算例（§4.4）は
+ * 平均時間換算（誤り0なら調和平均）である。標準は幾何平均で、原典の実装 MNJA と
+ * 公式 iPad アプリに揃える（ADR-0022）。ほかの方式も捨てずに並べる（ADR-0005）。
+ * 測定例では 411.65（幾何）・412.04（算術）・411.27（平均時間）cpm に分かれる。
  */
 export const MRS_METHOD_LABEL: Readonly<Record<MrsMethodId, string>> = {
-  arithmetic: "プラトー内の算術平均（標準）",
+  geometric: "プラトー内の幾何平均（標準。MNJA・公式アプリと同じ）",
+  arithmetic: "プラトー内の算術平均",
   pooled: "総正読文字数 ÷ 総時間",
   legacy_mean_time: "平均時間からの換算（原典 §4.4 の計算例）",
 };

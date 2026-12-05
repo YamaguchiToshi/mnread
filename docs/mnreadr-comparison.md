@@ -374,6 +374,8 @@ log reading speed as a function of print size"。ADR-0011 と同じ空間であ�
 
 B-2 の「Legge 2007 法の MRS は `mrsArithmetic` と完全に同値」は、`mnreadR` 2.1.7 についての事実である。元の定義の MRS は幾何平均である。
 
+日本語版の旧公式解析ツール MNJA（Mansfield・小田 1998、SPEC §1.1 順位3）は、左の列（1996 年の付録）をそのまま実装している。窓は3行以上である。照合対象は MNJA の照合も兼ねていない。
+
 **2. 「iPad 版アプリ = `mnreadR` = Legge 2007 法」（2026-08-31 の追記）は、日本語版アプリについては成り立たない。** #29 に添付された公式アプリ（MNREAD-J / Jk、v1.14・v1.17）の書き出し4件から逆算した結果、次のことが分かった（詳細は `docs/official-ipad-app.md`）。
 
 - アプリの MRS は幾何平均で、4件とも 0.006% 以内で一致する。

@@ -204,6 +204,8 @@
     "cpsCorrectedLogMAR": 1.4010299956639813,
     "cpsCorrectedMValue": 10.023744672545497,
     "mrsArithmetic": 412.04147600374336,
+    "mrsGeometric": 411.6535027932705,
+    "mrsGeometricSpreadPercent": 5.438845173565326,
     "mrsPooled": 411.2718964204113,
     "mrsLegacyMeanTime": 411.2718964204113,
     "mrsSdCpm": 22.068273160034625,

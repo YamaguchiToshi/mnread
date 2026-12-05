@@ -5,7 +5,7 @@
  * したがって主眼は体裁ではなく、次が欠けていないことである。
  *
  *   - CPS には必ず算出法 ID が付く。「CPS 0.6 logMAR」だけの行を作らない（ADR-0006）
- *   - MRS は3方式すべて出る（ADR-0005）
+ *   - MRS は4方式すべて出る。標準は幾何平均（ADR-0005、ADR-0022）
  *   - 測定距離と距離補正が必ず入る（SPEC §8.1）
  *   - 生データは丸めない（ADR-0003）。氏名を含まない（SPEC §8.2.3）
  *   - 判読ゾーンは患者向けレポートにだけ出し、EMR と生データには持ち込まない（ADR-0013）
@@ -17,7 +17,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { App } from "../src/App.js";
-import { formatCpm } from "../src/format.js";
+import { formatCpm, formatPercent } from "../src/format.js";
 import { CPS_METHOD_LABEL } from "../src/labels.js";
 import { buildEmrText } from "../src/output/emrText.js";
 import { PatientReport } from "../src/output/PatientReport.js";
@@ -74,8 +74,11 @@ describe("電子カルテ用テキスト", () => {
     expect(text).toContain("検者の目視判定が未実施のため、自動値を暫定の主値としている");
   });
 
-  it("MRS を3方式とも出す（ADR-0005）", () => {
-    expect(text).toContain("プラトー内の算術平均（標準）: 412 cpm");
+  it("MRS を4方式とも出し、標準は幾何平均（ADR-0005、ADR-0022）", () => {
+    expect(text).toContain(
+      "プラトー内の幾何平均（標準。MNJA・公式アプリと同じ）: 412 cpm（n=3、ばらつき ±5.4%）",
+    );
+    expect(text).toContain("プラトー内の算術平均: 412 cpm（n=3、SD=22）");
     expect(text).toContain("平均時間からの換算（原典 §4.4 の計算例）: 411 cpm");
     expect(text).toContain("総正読文字数 ÷ 総時間: 411 cpm");
   });
@@ -95,7 +98,7 @@ describe("電子カルテ用テキスト", () => {
   });
 
   it("仕様版とアルゴリズム版を必ず添える（SPEC §10）", () => {
-    expect(text).toContain("仕様 0.6.8 / アルゴリズム 0.5.0");
+    expect(text).toContain("仕様 0.7.0 / アルゴリズム 0.6.0");
   });
 
   it("上書きした判定は理由つきで残る（SPEC §8.4）", () => {
@@ -177,7 +180,7 @@ describe("生データ書き出し", () => {
       specVersion: string;
       result: AnalysisResult;
     };
-    expect(parsed.specVersion).toBe("0.6.8");
+    expect(parsed.specVersion).toBe("0.7.0");
     // 表示は 1.10 だが、書き出しは倍精度のまま出る（ADR-0003）
     expect(parsed.result.readingAcuity!.raCorrectedLogMAR).toBeCloseTo(
       1.0976966623306477,
@@ -400,17 +403,19 @@ describe("A4 患者・支援者向けレポート", () => {
     expect(j[0]!.size).toMatch(/pt$/);
   });
 
-  it("曲線の MRS は算術平均で、同じ点の SD を添える（ADR-0019、#6）", async () => {
+  it("曲線の MRS は幾何平均で、同じ点のばらつき（%）を添える（ADR-0019、ADR-0022、#6）", async () => {
     await openOutput();
-    const arithmetic = workedExampleResult().mrs.find((m) => m.method === "arithmetic")!;
-    // この記録の自動プラトーは3点以上あり、SD を添える条件を満たす
-    expect(arithmetic.n).toBeGreaterThanOrEqual(3);
-    expect(arithmetic.sdCpm).not.toBeNull();
+    const geometric = workedExampleResult().mrs.find((m) => m.method === "geometric")!;
+    // この記録の自動プラトーは3点以上あり、ばらつきを添える条件を満たす
+    expect(geometric.n).toBeGreaterThanOrEqual(3);
+    expect(geometric.spreadPercent).not.toBeNull();
 
     const report = within(screen.getByTestId("patient-report"));
     expect(report.getByTestId("mrs-label")).toHaveTextContent(
-      `MRS ${formatCpm(arithmetic.valueCpm)} ± ${formatCpm(arithmetic.sdCpm)} cpm`,
+      `MRS ${formatCpm(geometric.valueCpm)} cpm（±${formatPercent(geometric.spreadPercent, 0)}%）`,
     );
+    // 算術平均の cpm の SD を紙に出さない
+    expect(report.getByTestId("mrs-label")).not.toHaveTextContent("± 22");
   });
 
   it("CPS の算出法をレポート本文に残す", async () => {
@@ -439,7 +444,7 @@ describe("A4 患者・支援者向けレポート", () => {
     expect(report).toHaveTextContent("参考値");
     expect(report).toHaveTextContent("診断ではありません");
     expect(report).toHaveTextContent("書体（フォント）によって");
-    expect(report).toHaveTextContent("アルゴリズム 0.5.0");
+    expect(report).toHaveTextContent("アルゴリズム 0.6.0");
   });
 
   it("曲線をレポートに含める（印刷でベクタのまま出す）", async () => {

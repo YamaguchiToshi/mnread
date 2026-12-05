@@ -220,11 +220,12 @@ describe("CPS の復元精度", () => {
     expect(within / curves.length).toBeGreaterThan(0.5);
   });
 
-  it("clean_two_limb で MRS が真値の 5% 以内に入る", () => {
+  it("clean_two_limb で MRS（標準値＝幾何平均）が真値の 5% 以内に入る", () => {
     const curves = generateFamily("clean_two_limb", CURVES_PER_FAMILY);
     for (const c of curves) {
       const r = run(c)!;
-      const mrs = r.mrs.find((m) => m.method === "arithmetic")!.valueCpm!;
+      const mrs = r.mrs.find((m) => m.method === r.selection.mrsMethod)!.valueCpm!;
+      expect(r.selection.mrsMethod).toBe("geometric");
       expect(Math.abs(mrs - c.latent.mrsCpm) / c.latent.mrsCpm).toBeLessThan(0.05);
     }
   });

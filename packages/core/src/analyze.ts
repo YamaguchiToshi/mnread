@@ -209,7 +209,7 @@ function buildSelectionRecord(
 
   return {
     cpsMethod: selected?.method ?? "manual_visual_2002",
-    mrsMethod: "arithmetic",
+    mrsMethod: "geometric",
     overrideReason: overridesAutomatic ? options.overrideReason : null,
     overridesAutomatic,
   };

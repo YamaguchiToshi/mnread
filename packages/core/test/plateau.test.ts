@@ -14,6 +14,7 @@ import {
   analyze,
   buildCurve,
   computeMrs,
+  primaryMrs,
   estimateExpDecay,
   estimateManual,
   estimateSdev,
@@ -291,15 +292,36 @@ describe("SDev 法 — 選択規則と閾値の下限（SPEC §5.5.2）", () => 
   });
 });
 
-describe("MRS 3方式 — 原典 §4.4", () => {
+describe("MRS 4方式 — 原典 §4.4", () => {
   const items = resolveItems(session(), spec);
   const curve = buildCurve(items);
   const plateau = estimateSdev(curve).plateau;
   const mrs = computeMrs(plateau, spec);
   const get = (m: string) => mrs.find((r) => r.method === m)!;
 
-  it("算術平均が標準値として一致する", () => {
+  it("幾何平均が標準値として一致する（ADR-0022）", () => {
+    expect(get("geometric").valueCpm).toBeCloseTo(exp.mrsGeometric, 9);
+    expect(get("geometric").spreadPercent).toBeCloseTo(exp.mrsGeometricSpreadPercent, 9);
+    expect(get("geometric").n).toBe(exp.mrsN);
+    // 幾何平均には cpm の SD を付けない。ばらつきは相対値で表す
+    expect(get("geometric").sdCpm).toBeNull();
+    expect(primaryMrs(mrs)).toBe(get("geometric"));
+  });
+
+  it("MNJA（原典の実装）の MRS と一致する", () => {
+    // MNJA と照合した値（MRS 411.6535…、sd 5.4388…%。docs/official-ipad-app.md §1.4）
+    expect(get("geometric").valueCpm).toBeCloseTo(411.6535027932705, 9);
+    expect(get("geometric").spreadPercent).toBeCloseTo(5.438845173565326, 9);
+  });
+
+  it("平均の大小関係: 算術 ≧ 幾何 ≧ 調和（平均時間方式）", () => {
+    expect(get("arithmetic").valueCpm!).toBeGreaterThanOrEqual(get("geometric").valueCpm!);
+    expect(get("geometric").valueCpm!).toBeGreaterThanOrEqual(get("legacy_mean_time").valueCpm!);
+  });
+
+  it("算術平均が補助値として一致する", () => {
     expect(get("arithmetic").valueCpm).toBeCloseTo(exp.mrsArithmetic, 9);
+    expect(get("arithmetic").spreadPercent).toBeNull();
     expect(get("arithmetic").n).toBe(exp.mrsN);
     expect(get("arithmetic").sdCpm).toBeCloseTo(exp.mrsSdCpm, 9);
   });
@@ -325,7 +347,8 @@ describe("MRS 3方式 — 原典 §4.4", () => {
     expect(
       m.find((r) => r.method === "legacy_mean_time")!.notApplicableReason,
     ).toContain("誤り0");
-    // 算術平均と pooled は算出できる。
+    // 幾何平均・算術平均・pooled は算出できる。
+    expect(m.find((r) => r.method === "geometric")!.valueCpm).not.toBeNull();
     expect(m.find((r) => r.method === "arithmetic")!.valueCpm).not.toBeNull();
     expect(m.find((r) => r.method === "pooled")!.valueCpm).not.toBeNull();
   });
@@ -341,6 +364,23 @@ describe("MRS 3方式 — 原典 §4.4", () => {
     const a = m.find((r) => r.method === "arithmetic")!.valueCpm!;
     const pooled = m.find((r) => r.method === "pooled")!.valueCpm!;
     expect(Math.abs(a - pooled)).toBeGreaterThan(1e-6);
+  });
+
+  it("プラトーに 0 cpm の点があると幾何平均は算出しない", () => {
+    const zero = { ...plateau[0]!, speedCpm: 0 };
+    const m = computeMrs([...plateau, zero], spec);
+    const g = m.find((r) => r.method === "geometric")!;
+    expect(g.valueCpm).toBeNull();
+    expect(g.spreadPercent).toBeNull();
+    expect(g.notApplicableReason).toContain("0 cpm");
+    // 算術平均は 0 を含めて算出できる（ADR-0002: 0 cpm は測定事実）
+    expect(m.find((r) => r.method === "arithmetic")!.valueCpm).not.toBeNull();
+  });
+
+  it("1点のプラトーでは幾何平均のばらつきを出さない", () => {
+    const g = computeMrs([plateau[0]!], spec).find((r) => r.method === "geometric")!;
+    expect(g.valueCpm).toBeCloseTo(plateau[0]!.speedCpm, 12);
+    expect(g.spreadPercent).toBeNull();
   });
 });
 
@@ -450,12 +490,17 @@ describe("analyze() 全体", () => {
     expect(r.selection.cpsMethod).toBe("plateau_sdev_v1");
     expect(r.cpsConversion!.correctedLogMAR).toBeCloseTo(exp.cpsCorrectedLogMAR, 12);
     expect(r.cpsConversion!.mValue).toBeCloseTo(exp.cpsCorrectedMValue, 9);
+    expect(r.selection.mrsMethod).toBe("geometric");
+    expect(r.mrs.find((m) => m.method === "geometric")!.valueCpm).toBeCloseTo(
+      exp.mrsGeometric,
+      9,
+    );
     expect(r.mrs.find((m) => m.method === "arithmetic")!.valueCpm).toBeCloseTo(
       exp.mrsArithmetic,
       9,
     );
-    expect(r.specVersion).toBe("0.6.8");
-    expect(r.algorithmVersion).toBe("0.5.0");
+    expect(r.specVersion).toBe("0.7.0");
+    expect(r.algorithmVersion).toBe("0.6.0");
   });
 
   it("検者の目視判定があればそちらが主値になる", () => {

@@ -91,19 +91,24 @@ describe("公式マニュアル §4 の測定例", () => {
     expect(manual).toHaveTextContent("推定不能");
   });
 
-  it("最大読書速度を3方式とも出し、どちらかに寄せない（ADR-0005）", async () => {
+  it("最大読書速度を4方式とも出し、標準は幾何平均（ADR-0005、ADR-0022）", async () => {
     const user = userEvent.setup();
     render(<App />);
     await enterWorkedExample(user);
 
     const results = screen.getAllByTestId("mrs-result");
-    expect(results).toHaveLength(3);
+    expect(results).toHaveLength(4);
 
     const byMethod = (method: string): HTMLElement =>
       results.find((r) => r.getAttribute("data-method") === method)!;
 
-    // 原典 §3.3 の定義本文（プラトー内速度の平均）
+    // 標準値は幾何平均（ADR-0022）。原典の実装 MNJA と同じ 411.65 cpm、ばらつき 5.4%
+    expect(byMethod("geometric")).toHaveTextContent("412 cpm");
+    expect(byMethod("geometric")).toHaveTextContent("ばらつき ±5.4%");
+    expect(byMethod("geometric")).toHaveTextContent("標準");
+    // 原典 §3.3 の定義本文（プラトー内速度の平均）を算術平均と読んだ値
     expect(byMethod("arithmetic")).toHaveTextContent("412 cpm");
+    expect(byMethod("arithmetic")).toHaveTextContent("SD=22");
     // 原典 §4.4 の計算例（平均読書時間 4.38 秒から換算し 411 cpm と記載）
     expect(byMethod("legacy_mean_time")).toHaveTextContent("411 cpm");
     // 両者が一致しないことこそが、実装が一方を選んではならない理由である
