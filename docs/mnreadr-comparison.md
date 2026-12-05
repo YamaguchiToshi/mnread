@@ -301,7 +301,7 @@ seed=262327 は再び無警告に戻る。副作用として原典 §4 の測定
 ## 追記（2026-08-31）: 照合対象の射程 — iPad 版アプリも同じアルゴリズムだった
 
 Calabrèse et al. (2018), *Comparing performance on the MNREAD iPad application with the MNREAD
-acuity chart*, Journal of Vision 18(1):8（`references/i1534-7362-18-1-8.pdf`）が、"MNREAD parameters
+acuity chart*, Journal of Vision 18(1):8（`references/calabrese2018.pdf`）が、"MNREAD parameters
 estimation"（p.4–5）で次を明記している。
 
 > Both methods used the same calculations: MRS and CPS were estimated using the original

@@ -25,7 +25,7 @@
 
 ### 1.2 CPS と MRS — Mansfield ほか 1996 付録と同じ
 
-照合の結果、MNJA の CPS と MRS は、Mansfield ほか 1996 の付録（`references/mansfield96_…pdf`）の窓探索と同じ規則で求められていた。
+照合の結果、MNJA の CPS と MRS は、Mansfield ほか 1996 の付録（`references/mansfield1996.pdf`）の窓探索と同じ規則で求められていた。
 
 - 速さは自然対数 ln(cpm) で扱う。入力はチャートの 1.3〜−0.5 logMAR の 19 行で、1.4 の行は持てない。
 - チャート上で連続する3行以上の区間を窓の候補とする。

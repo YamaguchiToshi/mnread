@@ -1,0 +1,5887 @@
+{
+ "source": {
+  "citation": "Baskaran K, Macedo AF, He Y, Hernandez-Moreno L, Queirós T, Mansfield JS, Calabrèse A. Scoring reading parameters: An inter-rater reliability study using the MNREAD chart. PLOS ONE. 2019;14(6):e0216775",
+  "doi": "10.1371/journal.pone.0216775",
+  "item": "S1 Appendix. Individual MNREAD curves from the 101 MNREAD measurements.",
+  "license": "CC BY 4.0（PLOS ONE）",
+  "pdfSha256": "a9df196cb5d40d20aaec9af3a202e603aab315d098e5806663b7224dd0535cfb",
+  "extractedWith": "references/extract-baskaran2019-s1.py"
+ },
+ "notes": [
+  "英語版 MNREAD（ポルトガル語版チャート、1文10語）。速さは wpm。距離は 20 cm または 40 cm で、横軸は距離補正後の logMAR。",
+  "zeroSpeed: 図の下端に描かれた点。ggplot は速さ 0（log で −∞）を描画域の下端に描く。wpm は 0 とした。",
+  "errorLabels: 図中の数字（誤読数）。数字がない行の誤読数は図からは分からない（0 と推定できるが、ここでは推定しない）。",
+  "読書時間は 60 × (10 − 誤読数) / wpm で戻せる。速さ 0 でない 789 点のうち 780 点が 0.1 秒刻みになる。",
+  "各ページの見出し（参加者の符号）は書き写していない。curve は S1 のページ番号で、論文本文の #番号と同じ。"
+ ],
+ "curves": [
+  {
+   "curve": 1,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 26.341226961782134,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 37.499975625263716,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 54.54392105453814,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 54.54392105453814,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 57.143298953243495,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 2,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 35.29443578187597,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 39.998515692624245,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 57.6905695294299,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 63.15827217021214,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 3,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 42.85643855435852,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 46.15253224133937,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 59.99898556300299,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 59.99898556300299,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 59.99898556300299,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 4,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 15.789389805831581,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 28.57117536235594,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 49.9995668562718,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 49.9995668562718,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 49.9995668562718,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 5,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 54.053371544117795,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 68.96255042588864,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 59.997582875168504,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 103.44358867278234,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 142.85218040613637,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 92.30429574096638,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 98.35698265155627,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 127.65384854288723,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 166.65969125727588,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 166.65969125727588,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 6,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 42.85602613052287,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71245720380765,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 99.99901543923288,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 109.08963224761719,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 109.08963224761719,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 115.38084838251454,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 113.2034895521363,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 117.64333829411136,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 7,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 20.76839808506553,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 44.999132702878384,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 42.85727676558465,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 54.54483117434475,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 54.54483117434475,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 59.9984103260931,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 8,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 17.419037788389623,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 59.99800106589197,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 85.71316342287678,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71316342287678,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.9994311728449,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.9974758955708,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.9974758955708,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 89.9960734978436,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.9994311728449,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 89.9960734978436,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.9974758955708,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 9,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 23.99975448201856,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 42.85687613300441,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 54.54466764771974,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 54.54466764771974,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 54.54466764771974,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 54.54466764771974,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 10,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 65.2174051598736,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 66.6669390398183,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 96.77203269534361,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 109.08872904878692,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 109.08872904878692,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 115.38276199711784,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99798409314234,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 105.26041196507813,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 107.14353253345182,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 11,
+   "points": [
+    {
+     "correctedLogMAR": -0.0,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 29.99873027136662,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 119.99638187707477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 119.99638187707477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 171.42270684771321,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.0,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 12,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 34.090094532421176,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 68.18165559957802,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 96.7733049975512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 98.35658042105702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 105.25967389141252,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 79.99712459898386,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 117.64042860287041,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 124.99542525409194,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 98.35658042105702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 109.08910195697838,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 13,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 22.640888058006162,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 33.33240438310229,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 37.49926576707475,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 35.29409868915317,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 39.99910144175305,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 49.99891804732999,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 46.153192951765725,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 74.99884428292037,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 59.99902614366737,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 14,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 28.421092025169564,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 15,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 46.15317260785566,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 53.096046211195464,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 77.9181403785944,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 95.23631012901623,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 115.37748618678,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 127.65843087713883,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 157.8881139956044,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 16,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 17,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 26.08674441561975,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 30.00027536203804,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.99841042966368,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 92.30416241830383,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 98.18082870403401,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 133.33450017458955,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.99422461984034,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 18,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 7.999842784987852,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 46.15315329392519,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 74.99899660787489,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 85.71169425534812,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99483573463112,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99503726410732,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99503726410732,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 8
+    }
+   ]
+  },
+  {
+   "curve": 19,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 35.999956651460536,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 46.153192951765725,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 74.99884428292037,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 66.66692524904349,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 74.99884428292037,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 54.544351519805026,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 20,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 39.998515692624245,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 21,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 20.689356275119938,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 27.272640091857138,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 35.29369312765989,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 35.29369312765989,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 22,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 27.649184877818918,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 32.08575941381607,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 37.4997981589006,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 45.11286046345719,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 45.80057553787842,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 53.09636930612673,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 54.54466764771974,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 23,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 35.29405260807548,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 79.99893073829115,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 82.18959236148491,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 90.90459843167567,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99986087091483,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 93.74702243523465,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 101.69269497460957,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 115.37950418486393,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 124.9935901503168,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 171.42339947019912,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 142.85556173035587,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 24,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 11.99915695669518,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 54.54455297245444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 85.70965364781289,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.9987641124202,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9987641124202,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 199.99311329078773,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99311329078773,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9987641124202,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 25,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 30.000080924658437,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 30.000080924658437,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 50.00009867480268,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 46.15309656527152,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 54.544763392412875,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 66.66683108708588,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 26,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 29.670290889919286,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 41.859262602758015,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.07152536950112,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 67.41568131801077,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 89.54913549132597,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 27,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 20.688930692124313,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 66.66671653026125,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 54.54392105453814,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 28,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 49.998885454313346,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 46.15383389832556,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 29,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 16.152975477497943,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 46.15335387608621,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 77.14053028506477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 85.71185483168915,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.9981350209684,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 85.71185483168915,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 46.15335387608621,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 49.08894171283482,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 54.54336689653747,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 3
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 30,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 36.000029263222785,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 74.9974904941834,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 59.99903535891717,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.9974904941834,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 31,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 46.15223286267718,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 85.71270837443002,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 32,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 31.57794377369736,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 54.54392105453814,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 33,
+   "points": [
+    {
+     "correctedLogMAR": -0.0,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 27.27271450322078,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 85.71388553082151,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 85.71388553082151,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71388553082151,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71388553082151,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.0,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 34,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 11.249563939938819,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 34.285836409787315,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 29.999908952176217,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 43.198624873557286,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 44.44434414144808,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 47.99996725020251,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 2
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 35,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 31.57849730754967,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 68.57037452768452,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 96.77278300151761,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 103.44607782762768,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 36,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 49.99768886304606,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 85.71270837443002,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71270837443002,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 37,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 54.543206995686774,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99638187707477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99638187707477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 38,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 13.99989705432224,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 39.99910938387067,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 54.54397581571171,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 54.54397581571171,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 46.15358332402752,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 66.66507733652816,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 66.66507733652816,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 66.66507733652816,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 3
+    }
+   ]
+  },
+  {
+   "curve": 39,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 44.997968343793,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99815956127291,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 79.99880382679687,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 85.71291495690215,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 107.99570723486534,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99939734792287,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 40,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 19.199673260052872,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 37.4993119784474,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 67.4995684271907,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71592993800803,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71592993800803,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 2
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 41,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 35.29354434144195,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 42,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 8.726858523539594,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 23.477978778347975,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 199.99253066056903,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99253066056903,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99253066056903,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 2
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 43,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 29.999126501764582,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 44,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 11.320125043077855,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 17.999348416990106,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 26.086180563406142,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 39.999588533543054,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 39.999588533543054,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 39.999588533543054,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 33.74880809770842,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 39.999588533543054,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 39.999588533543054,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 45,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 46.1535991819539,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 74.99807610565348,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 79.99872171238016,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 109.08878454816359,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 79.99872171238016,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 109.08878454816359,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 46,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 25.00002251907561,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 83.33132355589552,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 103.44607782762768,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 113.20369786339957,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 47,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 13.499552344972575,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 21.428097710683016,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 29.999184026442553,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 42.85615111508669,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 46.1528790453058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71221395292577,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 48,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 59.99925326268022,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 49,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 50.00008325263307,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 59.40608471710703,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 62.498825585348264,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 61.222406373547614,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 59.999316087433435,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 50,
+   "points": [
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 54.544351519805026,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 66.66692524904349,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 74.99884428292037,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 74.99884428292037,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 51,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 17.99999915667364,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 17.99999915667364,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 31.578976084171984,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 28.57133381635544,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 28.57133381635544,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 52,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 14.999843434832634,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 46.15285605576064,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 53,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 13.043123692950683,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 36.80985700022761,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 57.14240359608022,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 66.66545088423621,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 54,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 26.66645791205713,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 34.28445418866102,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 66.66503698850045,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71289045447378,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 109.0868756584456,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99980893134077,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 133.32911711450686,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 2
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 55,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 18.867851111974314,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 60.60295232736598,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 62.4982251045249,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99454187171473,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 157.89610758569663,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 193.54247837483805,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 56,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 46.15223286267718,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 54.543206995686774,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71270837443002,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99638187707477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99638187707477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 57,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 46.1535991819539,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 60.00000887369447,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 58,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 52.49818249955384,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 74.99807610565348,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 99.99972559447431,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 109.08878454816359,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 109.08878454816359,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 115.38544543200547,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 115.38544543200547,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 122.44880330160188,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 139.5344957918874,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 146.33783018562002,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 3
+    }
+   ]
+  },
+  {
+   "curve": 59,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 55.045432375445316,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 92.30288224248235,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 176.46777427214892,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 176.46777427214892,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 187.4935855200577,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 187.4935855200577,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 176.46777427214892,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 157.89053927307353,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 166.66614793170857,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 157.89053927307353,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 60,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 24.999306140896184,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 59.99903535891717,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.9974904941834,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 61,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 28.571137674412505,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 67.49926499082524,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 66.6659212141299,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 85.71111436808751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 101.69518300752202,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 120.00217906631345,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 122.44901399378418,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 123.7088173811784,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 62,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 42.85630323388568,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 59.99903535891717,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 92.30595234010227,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 92.30595234010227,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 85.71376890031114,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 74.9974904941834,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 63,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 35.29341817994098,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 99.99980893134077,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 133.32911711450686,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 64,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 23.999630680171403,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 37.499975625263716,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 49.998885454313346,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 74.99943229337882,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 65,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 32.00044119546952,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 66.66498754749207,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 75.00064013784267,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99882406017444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 67.49948418679477,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.99882406017444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 99.99882406017444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 85.71578307724815,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.99882406017444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99882406017444,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 2
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 66,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 34.8829975781079,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 54.052184193291055,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 67.41469372125728,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 127.65622247906725,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 146.34292856218545,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 166.6666266793558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 146.34292856218545,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 142.8570856484052,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 67,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 49.99989729084092,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 49.99989729084092,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.99972559447431,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 74.99807610565348,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 68,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 68.96577159453646,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 74.0742607642764,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 88.23417027557359,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 117.6436625699019,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 105.26099692190851,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 133.3308166006057,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 109.08878454816359,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 136.36278538889314,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 133.3308166006057,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 69,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 37.49922547653419,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 49.08974358628751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 92.30772335516437,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99980893134077,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99693199450691,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99980893134077,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 109.0868756584456,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 133.32911711450686,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 70,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 11.999596001449088,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 38.570996252294535,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 60.00007231680256,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71132872310874,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 85.71132872310874,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.99734124893837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 75.00052318435162,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99734124893837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71132872310874,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99732340800506,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 4
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 71,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 39.998153687155174,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 72,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 53.99862724893612,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 63.15581489770293,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 89.55128423223248,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 73,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 22.2222926535845,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 28.57086564253087,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 46.15285605576064,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71388553082151,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 74.99986928051277,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 74,
+   "points": [
+    {
+     "correctedLogMAR": -0.0,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 47.998269192546594,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 65.93205496595371,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 101.69346910289421,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 85.7108908225934,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 103.44616659660531,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 103.44616659660531,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 103.44616659660531,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 101.69346910289421,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 115.38281478731562,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 79.99976630201975,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 98.17989488963964,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 103.84623399667305,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.0,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 75,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 37.49833204511608,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 74.99807610565348,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 89.99788950913539,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 89.99788950913539,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.99972559447431,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 76,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 37.49944929135292,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 54.544763392412875,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 54.544763392412875,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 74.9974904941834,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 54.544763392412875,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 77,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 39.21482627448361,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 75.94656792992444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 103.44555304070498,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 93.74770745915602,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 96.77133822408629,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 90.90522824421323,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 98.36158366622091,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 93.74770745915602,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 78,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 29.999869717626385,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 35.29362331518393,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 46.152241585063855,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 54.5430548304728,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 59.998419502778354,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 54.5430548304728,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 66.66514519471639,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 66.66514519471639,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 79,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 26.9996358336213,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 49.999328848163444,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 81.07977531753663,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 81.30012622284336,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 81.85574955829368,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 114.50068431470068,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 81.07977531753663,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 59.9993024348307,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 82.30269669398672,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 82.30269669398672,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 80,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 70.12941031831022,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 86.9527753554614,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 78.94725900255797,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 133.329991465967,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 111.10721675763352,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 153.8444821022752,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 133.329991465967,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 193.53966280712717,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 81,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 17.91007739015756,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 25.115399249229586,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 28.420794856352362,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 66.66482789861634,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 74.99792536997735,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 74.99792536997735,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 56.84066709194935,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 59.99822996956405,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 54.54454985072366,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 66.66482789861634,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 82,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 25.2619023546939,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 83,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 26.08689239853132,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 59.99903535891717,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 53.99900366767001,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 99.99831986696512,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 84,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 14.59440642531426,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 66.66671653026125,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 59.99865681537558,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 85.71238057079873,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 85,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 55.04430096206734,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 109.08850682814392,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 109.08850682814392,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99584476640148,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 139.53324366916098,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 146.33711897184114,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 86,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 54.54434080928243,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 59.999604038664366,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 66.66470343787381,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 99.99659529427647,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99659529427647,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 99.99659529427647,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 99.99659529427647,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 109.08768462731804,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 109.08768462731804,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 87,
+   "points": [
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 10.799788072974481,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 33.332298810325625,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 31.57869284645873,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 49.99899357521307,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 59.99745219322608,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 74.99810686215702,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 88,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 59.999139407788725,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 85.71270837443002,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 89,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 60.00000887369447,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99972559447431,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 85.71339410953058,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 90,
+   "points": [
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 29.999126501764582,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 66.66434534764751,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 119.99626505825837,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 85.71388553082151,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.6,
+     "wpm": 99.9998888271499,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 91,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 33.33209957842115,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 74.99807610565348,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 99.99972559447431,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 99.99972559447431,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 92,
+   "points": [
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 17.99968983012507,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 33.75000271634348,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 29.99962250000993,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 28.571225411709392,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 28.571225411709392,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 24.545584349233355,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 24.99948461730529,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 24.545584349233355,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "errors": 1
+    }
+   ]
+  },
+  {
+   "curve": 93,
+   "points": [
+    {
+     "correctedLogMAR": 0.1,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 39.99805674167374,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 119.99506633920927,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 119.99506633920927,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 149.9987221574702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 149.9987221574702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 149.9987221574702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.9987221574702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9987221574702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.9987221574702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 171.42339947019912,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 171.42339947019912,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.1,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 94,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 10.212539897537049,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 27.27240860611355,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 35.29396585944887,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 35.29396585944887,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 95,
+   "points": [
+    {
+     "correctedLogMAR": 0.2,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 49.99989729084092,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 119.99525087902778,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 149.9960487329376,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.2,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 96,
+   "points": [
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 18.74947934497075,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 42.85643855435852,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 54.54385938749327,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 49.99927013853861,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 59.99898556300299,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.7,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 97,
+   "points": [
+    {
+     "correctedLogMAR": 1.0,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 9.374735635389111,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 20.689380634177986,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 27.271908527626152,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.4,
+     "wpm": 49.99833143123702,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.5,
+     "wpm": 46.15313489335921,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.7,
+     "wpm": 59.99920107333368,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.8,
+     "wpm": 74.99779121860199,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.9,
+     "wpm": 74.99779121860199,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 1.0,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 5
+    }
+   ]
+  },
+  {
+   "curve": 98,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 23.998840862304533,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 49.09076095960635,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 75.00014673606269,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 119.99906842824683,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "errors": 2
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "errors": 1
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 99,
+   "points": [
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 21.428339402591693,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 45.4545988839799,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 75.94806751619367,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 79.99895517293318,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.8,
+     "errors": 10
+    }
+   ]
+  },
+  {
+   "curve": 100,
+   "points": [
+    {
+     "correctedLogMAR": 0.3,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "wpm": 21.817266273784675,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 85.71128493619175,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 99.99507874087531,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 119.99814093317232,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 157.8881139956044,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.99982357455426,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 149.99982357455426,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 146.3389082209201,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 153.83820193690508,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.3,
+     "errors": 10
+    },
+    {
+     "correctedLogMAR": 0.4,
+     "errors": 2
+    }
+   ]
+  },
+  {
+   "curve": 101,
+   "points": [
+    {
+     "correctedLogMAR": 0.5,
+     "wpm": 0.0,
+     "zeroSpeed": true
+    },
+    {
+     "correctedLogMAR": 0.6,
+     "wpm": 18.181917975879223,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.7,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.8,
+     "wpm": 99.99817582360917,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 0.9,
+     "wpm": 149.99591589853532,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.1,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.2,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    },
+    {
+     "correctedLogMAR": 1.3,
+     "wpm": 199.99319009537294,
+     "zeroSpeed": false
+    }
+   ],
+   "errorLabels": [
+    {
+     "correctedLogMAR": 0.5,
+     "errors": 10
+    }
+   ]
+  }
+ ]
+}
