@@ -21,6 +21,7 @@ export const CPS_METHOD_LABEL: Readonly<Record<CpsMethodId, string>> = {
   expdecay_80: "指数減衰フィット 80%",
   expdecay_90: "指数減衰フィット 90%",
   expdecay_95: "指数減衰フィット 95%",
+  mansfield_window_1996: "窓探索（Mansfield 1996・MNJA 互換、参考）",
 };
 
 /** グラフの凡例など、幅の限られる場所で使う短縮形。 */
@@ -30,15 +31,18 @@ export const CPS_METHOD_SHORT: Readonly<Record<CpsMethodId, string>> = {
   expdecay_80: "フィット80%",
   expdecay_90: "フィット90%",
   expdecay_95: "フィット95%",
+  mansfield_window_1996: "MNJA互換",
 };
 
 /**
- * MRS の3方式。原典の定義本文（§3.3）は算術平均、計算例（§4.4）は平均時間換算で、
- * 両者は一致しない。実装がどちらかを選ばず3つとも出す（ADR-0005）。
- * 測定例では 412 cpm（算術平均）と 411 cpm（平均時間換算）に分かれる。
+ * MRS の4方式。原典の定義本文（§3.3）は平均の種類を指定せず、計算例（§4.4）は
+ * 平均時間換算（誤り0なら調和平均）である。標準は幾何平均で、原典の実装 MNJA と
+ * 公式 iPad アプリに揃える（ADR-0022）。ほかの方式も捨てずに並べる（ADR-0005）。
+ * 測定例では 411.65（幾何）・412.04（算術）・411.27（平均時間）cpm に分かれる。
  */
 export const MRS_METHOD_LABEL: Readonly<Record<MrsMethodId, string>> = {
-  arithmetic: "プラトー内の算術平均（標準）",
+  geometric: "プラトー内の幾何平均（標準。MNJA・公式アプリと同じ）",
+  arithmetic: "プラトー内の算術平均",
   pooled: "総正読文字数 ÷ 総時間",
   legacy_mean_time: "平均時間からの換算（原典 §4.4 の計算例）",
 };

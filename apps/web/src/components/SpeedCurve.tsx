@@ -34,7 +34,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-import { formatCpm, formatLogMAR } from "../format.js";
+import { formatCpm, formatLogMAR, formatPercent } from "../format.js";
 import type { RowView } from "../session/derive.js";
 
 import { cpsBottomBaseline, placeCurveLabels, type LabelSize } from "./labelPlacement.js";
@@ -56,10 +56,10 @@ const ZERO_ROW_HEIGHT = 22;
 const AXIS_BREAK_GAP = 14;
 
 /**
- * MRS の札に SD を添える最小の点数（SPEC §8.3、ADR-0019）。
+ * MRS の札にばらつきを添える最小の点数（SPEC §8.3、ADR-0019、ADR-0022）。
  * n = 2 の標本SDは2点の差そのもので、ばらつきの推定として不安定である。
  */
-const MRS_SD_MIN_N = 3;
+const MRS_SPREAD_MIN_N = 3;
 
 /** 対数目盛の上端の桁。原典 図4 に合わせ 10^3 = 1000 cpm を既定とする。 */
 const DEFAULT_TOP_EXPONENT = 3;
@@ -77,12 +77,12 @@ export interface CurveOverlay {
   readonly cpsMethodLabel: string;
   readonly cpsCorrectedLogMAR: number | null;
   /**
-   * プラトー内速度の算術平均（標準値）。他2方式は判定パネルに併記する。
+   * プラトー内速度の幾何平均（標準値、ADR-0022）。他3方式は判定パネルに併記する。
    * 患者向けの紙もこの値だけを出す（ADR-0019）
    */
   readonly mrsCpm: number | null;
-  /** 同じプラトー点の速度の標本SD（core の `sdCpm`）。n = 1 では null */
-  readonly mrsSdCpm: number | null;
+  /** 同じプラトー点の速度の相対的なばらつき（%、core の `spreadPercent`）。n = 1 では null */
+  readonly mrsSpreadPercent: number | null;
   /** プラトー点数（core の `n`） */
   readonly mrsN: number;
   /** 外れ値として除外された行 */
@@ -238,10 +238,10 @@ export function SpeedCurve({
   // MRS の線はプラトーの範囲にだけ引く。全域に延ばすと「どのサイズでもこの速度」
   // と読めてしまうが、MRS はプラトー内の平均である（SPEC §8.3）。
   const mrsY = overlay?.mrsCpm === null || overlay?.mrsCpm === undefined ? null : toY(overlay.mrsCpm);
-  /** 札に「± SD」を添えるか。値は core の返り値をそのまま使う（ADR-0010） */
-  const mrsSd =
-    overlay !== null && overlay.mrsN >= MRS_SD_MIN_N && overlay.mrsSdCpm !== null
-      ? overlay.mrsSdCpm
+  /** 札に「（±○%）」を添えるか。値は core の返り値をそのまま使う（ADR-0010） */
+  const mrsSpread =
+    overlay !== null && overlay.mrsN >= MRS_SPREAD_MIN_N && overlay.mrsSpreadPercent !== null
+      ? overlay.mrsSpreadPercent
       : null;
   const mrsSpan =
     plateauPoints.length === 0
@@ -544,7 +544,7 @@ export function SpeedCurve({
           <g
             data-testid="mrs-line"
             data-cpm={overlay?.mrsCpm ?? undefined}
-            data-sd={mrsSd ?? undefined}
+            data-spread={mrsSpread ?? undefined}
           >
             <line className="mrs-line" x1={mrsSpan.x1} x2={mrsSpan.x2} y1={mrsY} y2={mrsY} />
             <text
@@ -555,9 +555,9 @@ export function SpeedCurve({
               textAnchor={mrsPlacement.anchor}
               data-testid="mrs-label"
             >
-              {mrsSd === null
+              {mrsSpread === null
                 ? `MRS ${formatCpm(overlay?.mrsCpm ?? null)} cpm`
-                : `MRS ${formatCpm(overlay?.mrsCpm ?? null)} ± ${formatCpm(mrsSd)} cpm`}
+                : `MRS ${formatCpm(overlay?.mrsCpm ?? null)} cpm（±${formatPercent(mrsSpread, 0)}%）`}
             </text>
           </g>
         )}
@@ -736,9 +736,9 @@ export function SpeedCurve({
             横軸は文字の大きさ（右ほど大きい）、縦軸は読む速さです。縦の線から右が
             「最も速く読める」範囲にあたります。
             {overlay.mrsCpm !== null &&
-              (mrsSd === null
+              (mrsSpread === null
                 ? "MRS（最大読書速度）は、その範囲の読む速さの平均です。"
-                : "MRS（最大読書速度）は、その範囲の読む速さの平均で、「±」のあとの数はばらつき（標準偏差）です。")}
+                : "MRS（最大読書速度）は、その範囲の読む速さの平均で、「±」のあとの数はばらつき（割合）です。")}
           </>
         )}
       </figcaption>

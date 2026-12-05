@@ -15,6 +15,7 @@ import { computeMrs } from "./mrs.js";
 import { estimateExpDecay } from "./plateau/expdecay.js";
 import { estimateManual } from "./plateau/manual.js";
 import { estimateSdev } from "./plateau/sdev.js";
+import { estimateWindow } from "./plateau/window.js";
 import { computeQualityFlags } from "./quality.js";
 import type {
   AnalysisOptions,
@@ -91,6 +92,12 @@ export function analyze(
       estimates.push(e);
       plateaus.set(e.method, r.plateaus.get(e.method) ?? []);
     }
+  }
+
+  if (enabled.has("mansfield_window_1996")) {
+    const r = estimateWindow(curve);
+    estimates.push(r.estimate);
+    plateaus.set("mansfield_window_1996", r.plateau);
   }
 
   const selected = pickSelected(estimates);
@@ -209,7 +216,7 @@ function buildSelectionRecord(
 
   return {
     cpsMethod: selected?.method ?? "manual_visual_2002",
-    mrsMethod: "arithmetic",
+    mrsMethod: "geometric",
     overrideReason: overridesAutomatic ? options.overrideReason : null,
     overridesAutomatic,
   };

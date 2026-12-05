@@ -20,6 +20,7 @@ import {
   formatCpm,
   formatFixed,
   formatLogMAR,
+  formatMrsSpread,
   formatSignedLogMAR,
 } from "../format.js";
 import {
@@ -62,16 +63,15 @@ export function buildEmrText(result: AnalysisResult): string {
   lines.push("");
   lines.push(...cpsLines(result));
 
-  /* --- MRS：3方式すべて --- */
+  /* --- MRS：4方式すべて。標準は幾何平均（ADR-0022） --- */
   lines.push("");
-  lines.push("最大読書速度 MRS（原典の定義本文と計算例が一致しないため3方式を併記）:");
+  lines.push("最大読書速度 MRS（標準は幾何平均。原典の定義本文は平均の種類を指定しないため4方式を併記）:");
   for (const mrs of result.mrs) {
     const label = MRS_METHOD_LABEL[mrs.method];
     if (mrs.valueCpm === null) {
       lines.push(`  ${label}: 算出せず（${mrs.notApplicableReason ?? "理由不明"}）`);
     } else {
-      const sd = mrs.sdCpm === null ? "" : `、SD=${formatCpm(mrs.sdCpm)}`;
-      lines.push(`  ${label}: ${formatCpm(mrs.valueCpm)} cpm（n=${mrs.n}${sd}）`);
+      lines.push(`  ${label}: ${formatCpm(mrs.valueCpm)} cpm（n=${mrs.n}${formatMrsSpread(mrs)}）`);
     }
   }
 

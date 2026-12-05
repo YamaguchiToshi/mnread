@@ -88,7 +88,10 @@ export function computeQualityFlags(input: QualityInput): readonly QualityFlag[]
     }
   }
 
-  // MRS の方式間乖離（定義本文 対 原典計算例）
+  // MRS の方式間乖離（算術平均 対 原典計算例）。
+  // 標準値は幾何平均だが（ADR-0022）、比べるのは算術平均のままにする。算術平均と
+  // 平均時間方式（誤り0なら調和平均）の差はプラトーのばらつきと読み間違いの両方に
+  // 反応する。幾何平均と比べると感度がおよそ半分になり、フラグの挙動が変わるため。
   const arithmetic = valueOf(mrs, "arithmetic");
   const legacy = valueOf(mrs, "legacy_mean_time");
   if (arithmetic !== null && legacy !== null && arithmetic > 0) {

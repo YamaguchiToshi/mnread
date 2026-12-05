@@ -157,6 +157,15 @@ section("マニュアル §4 測定例", () => {
   check("誤り0のときのみ pooled == 平均時間方式", Math.abs(pooled - 60 * n0 / meanT) < 1e-9);
   const sd = Math.sqrt(speeds.reduce((s, v) => s + (v - arith) ** 2, 0) / (speeds.length - 1));
   check("MRS 標本SD", Math.abs(sd - exp.mrsSdCpm) < 1e-9);
+  // 幾何平均（標準値、ADR-0022）。core の exp(平均 ln) とは別の道筋で、積の n 乗根から求める
+  const geo = speeds.reduce((a, b) => a * b, 1) ** (1 / speeds.length);
+  check("MRS 幾何平均", Math.abs(geo - exp.mrsGeometric) < 1e-9, `算出 ${geo}`);
+  check("MRS 幾何平均 ≦ 算術平均、≧ 調和平均（平均の大小関係）", geo <= arith && geo >= 60 * n0 / meanT);
+  // ばらつき（%）。core は自然対数の SD から 100(e^s − 1)。ここは常用対数の SD から 100(10^s − 1)
+  const l10 = speeds.map((v) => Math.log10(v));
+  const m10 = l10.reduce((a, b) => a + b, 0) / l10.length;
+  const s10 = Math.sqrt(l10.reduce((s, v) => s + (v - m10) ** 2, 0) / (l10.length - 1));
+  check("MRS 幾何平均のばらつき（%）", Math.abs(100 * (10 ** s10 - 1) - exp.mrsGeometricSpreadPercent) < 1e-9);
 });
 
 console.log(

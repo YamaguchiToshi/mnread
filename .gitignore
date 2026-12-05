@@ -16,6 +16,12 @@ coverage/
 # references/README.md を参照。必要な数値は packages/fixtures に転記済み。
 references/*.pdf
 
+# 旧公式解析ツール MNJA（Flash）とその埋め込みページ。小田研究室・川嶋英嗣氏の著作物であり、
+# PDF と同じ線で再配布しない。入手先と中身は references/README.md、算出法は
+# docs/official-ipad-app.md。
+references/*.swf
+references/mnja1.html
+
 # ルート直下に置いた紙面の写し・スクリーンショット。
 # 原典の測定例から作った紙面は、原典 PDF を再配布しないのと同じ線で扱う
 # （数値は packages/fixtures に転記済みだが、図として公開リポジトリに置く

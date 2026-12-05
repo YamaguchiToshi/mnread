@@ -22,3 +22,4 @@ export * from "./analyze.js";
 export * from "./plateau/manual.js";
 export * from "./plateau/sdev.js";
 export * from "./plateau/expdecay.js";
+export * from "./plateau/window.js";

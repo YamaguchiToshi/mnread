@@ -111,10 +111,19 @@ export function buildExportCsv(result: AnalysisResult): string {
   }
 
   rows.push("");
-  rows.push(cells(["mrsMethod", "valueCpm", "sdCpm", "n", "notApplicableReason"]));
+  rows.push(
+    cells(["mrsMethod", "valueCpm", "sdCpm", "spreadPercent", "n", "notApplicableReason"]),
+  );
   for (const mrs of result.mrs) {
     rows.push(
-      cells([mrs.method, mrs.valueCpm, mrs.sdCpm, mrs.n, mrs.notApplicableReason]),
+      cells([
+        mrs.method,
+        mrs.valueCpm,
+        mrs.sdCpm,
+        mrs.spreadPercent,
+        mrs.n,
+        mrs.notApplicableReason,
+      ]),
     );
   }
 

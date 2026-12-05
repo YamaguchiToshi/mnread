@@ -12,7 +12,7 @@
 
 import type { JSX } from "react";
 
-import { formatCpm, formatLogMAR, formatSignedLogMAR } from "../format.js";
+import { formatCpm, formatLogMAR, formatMrsSpread, formatSignedLogMAR } from "../format.js";
 import { CPS_METHOD_LABEL, MRS_METHOD_LABEL, QUALITY_FLAG_LABEL } from "../labels.js";
 import type { SessionView } from "../session/derive.js";
 
@@ -120,7 +120,7 @@ export function LiveSummary({ view }: { readonly view: SessionView }): JSX.Eleme
                     {mrs.valueCpm !== null && (
                       <span className="detail">
                         n={mrs.n}
-                        {mrs.sdCpm === null ? "" : `、SD=${formatCpm(mrs.sdCpm)}`}
+                        {formatMrsSpread(mrs)}
                       </span>
                     )}
                   </span>

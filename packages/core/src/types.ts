@@ -11,10 +11,10 @@
  */
 
 /** SPEC.md の版。解析結果に必ず含める。 */
-export const SPEC_VERSION = "0.6.7";
+export const SPEC_VERSION = "0.8.0";
 
 /** 算出結果が変わりうる変更で必ず上げる（SPEC §10）。 */
-export const ALGORITHM_VERSION = "0.5.0";
+export const ALGORITHM_VERSION = "0.7.0";
 
 /* ============================================================
    チャート種別
@@ -187,7 +187,12 @@ export interface ReadingAcuityResult {
    ============================================================ */
 
 export type MrsMethodId =
-  /** プラトー内速度の算術平均。標準値 */
+  /**
+   * プラトー内速度の幾何平均（対数速度の平均）。標準値（ADR-0022）。
+   * 原典の実装 MNJA と公式 iPad アプリが用いる平均
+   */
+  | "geometric"
+  /** プラトー内速度の算術平均。補助値 */
   | "arithmetic"
   /** 総正読文字数 / 総時間 */
   | "pooled"
@@ -198,8 +203,13 @@ export interface MrsResult {
   readonly method: MrsMethodId;
   /** cpm。算出条件を満たさない場合は null（SPEC §5.4） */
   readonly valueCpm: number | null;
-  /** プラトー内速度の標本標準偏差 */
+  /** プラトー内速度の標本標準偏差（cpm）。`arithmetic` のときだけ値を持つ */
   readonly sdCpm: number | null;
+  /**
+   * 相対的なばらつき（%）。対数速度の標本標準偏差 $s$ から $100(e^{s}-1)$。
+   * `geometric` のときだけ値を持つ（MNJA の「sd= …%」と同じ量。SPEC §5.4）
+   */
+  readonly spreadPercent: number | null;
   /** プラトー点数 */
   readonly n: number;
   /** valueCpm が null の場合の理由 */
@@ -218,7 +228,12 @@ export type CpsMethodId =
   /** 指数減衰フィットの MRS 80/90/95% 到達サイズ */
   | "expdecay_80"
   | "expdecay_90"
-  | "expdecay_95";
+  | "expdecay_95"
+  /**
+   * Mansfield ほか 1996 付録の窓探索。旧公式解析ツール MNJA と同じ規則（照合済み）。
+   * 過去の記録との突き合わせのための参考値（ADR-0023）
+   */
+  | "mansfield_window_1996";
 
 /** 曲線フィットの品質情報（SPEC §5.5.4）。 */
 export interface FitDiagnostics {
