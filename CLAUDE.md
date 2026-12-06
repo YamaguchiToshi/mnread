@@ -27,6 +27,11 @@ Anything else in the directory is reference material and settles nothing about a
 
 Do not restate SPEC.md's formulae in other files. A second copy will drift.
 
+The one deliberate exception is **`docs/computed-values.md`**: the list of every value the app computes, with its formula, source and SPEC §1.4 category. The user is accountable for every computed value and asked for it as a single list (2026-12-06).
+- SPEC.md stays authoritative.
+- The list states the spec and algorithm versions it covers. `apps/web/test/computed-values-doc.test.ts` fails when those differ from the current versions, or when a CPS method, MRS method or quality flag is missing from the list.
+- So whenever you bump `SPEC_VERSION` or `ALGORITHM_VERSION`, review the list in the same commit. Do not just change its version line.
+
 ## Commands
 
 ```
@@ -131,7 +136,7 @@ The one caveat worth knowing: the chart's printed M sizes are R10 preferred numb
 
 ## Phase status
 
-**Phases 0–4 are complete.** 638 tests pass (core 406 + web 232).
+**Phases 0–4 are complete.** 664 tests pass (core 406 + web 258).
 
 `packages/core` is finished for clinical purposes: reading speed, distance correction, item states, reading acuity, unit conversions, validation, the plateau / CPS / MRS layer, the accessibility index, reading zones, and `analyze()`. Test detection power was confirmed by mutation testing — breaking a constant or a sign fails between 7 and 67 tests.
 
