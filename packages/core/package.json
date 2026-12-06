@@ -13,7 +13,8 @@
     "build": "tsc",
     "test": "vitest run",
     "diff:mnreadr": "vite-node test/oracle/diff-report.ts",
-    "report:window": "vite-node test/oracle/window-report.ts"
+    "report:window": "vite-node test/oracle/window-report.ts",
+    "report:baskaran": "vite-node test/oracle/baskaran-report.ts"
   },
   "devDependencies": {
     "@mnread/fixtures": "workspace:*",
